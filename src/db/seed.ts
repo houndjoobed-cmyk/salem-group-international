@@ -97,6 +97,12 @@ async function seed() {
       ctaLabelEn: "Request a Quote",
       ctaHref: "/contact",
       data: {
+        slides: [
+          "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg",
+          "/images/chantiers/betonnage-terre-plein-toupie.jpeg",
+          "/images/chantiers/bassin-retention-eau-panoramique.jpeg",
+          "/images/chantiers/prefabrication-sous-hangar.jpeg",
+        ],
         highlights: [
           {
             titleFr: "Cadence Industrielle",

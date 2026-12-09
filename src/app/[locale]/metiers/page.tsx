@@ -64,7 +64,7 @@ export default async function ServicesPage({
               <Link
                 key={svc.id}
                 href={`/metiers/${svc.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
+                className="group flex flex-col overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
               >
                 <div className="relative h-56 overflow-hidden bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -76,7 +76,7 @@ export default async function ServicesPage({
                     alt={localized(svc, "title", locale)}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full sgi-gradient-red text-white shadow-lg">
+                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-lg">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -100,9 +100,9 @@ export default async function ServicesPage({
       {/* Highlighted Extrusion Section */}
       <section className="py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[28px] bg-sgi-navy text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-none bg-sgi-navy text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-sgi-red px-4 py-1 text-xs font-extrabold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 rounded-none bg-sgi-red px-4 py-1 text-xs font-extrabold uppercase tracking-wider">
                 <Zap className="h-3.5 w-3.5" />
                 {t("extrusionBadge")}
               </span>
@@ -133,7 +133,7 @@ export default async function ServicesPage({
               <div className="pt-2">
                 <Link
                   href="/metiers/extrusion-beton"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-extrabold text-sgi-navy hover:bg-sgi-surface transition-colors"
+                  className="inline-flex items-center gap-2 rounded-none bg-white px-6 py-3 text-xs font-extrabold text-sgi-navy hover:bg-sgi-surface transition-colors"
                 >
                   <span>
                     {extrusionBanner
@@ -144,7 +144,7 @@ export default async function ServicesPage({
                 </Link>
               </div>
             </div>
-            <div className="lg:col-span-5 overflow-hidden rounded-2xl aspect-[4/3] border border-white/15">
+            <div className="lg:col-span-5 overflow-hidden rounded-none aspect-[4/3] border border-white/15">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={

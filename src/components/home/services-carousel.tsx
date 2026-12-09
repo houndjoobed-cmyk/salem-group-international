@@ -35,7 +35,7 @@ export function ServicesCarousel({
   return (
     <section className="py-6">
       <div className="mx-auto max-w-[1380px] px-2 sm:px-6">
-        <div className="rounded-[28px] sm:rounded-[38px] bg-sgi-navy px-5 py-14 sm:px-10 lg:px-14 lg:py-20 text-white shadow-2xl">
+        <div className="rounded-none bg-sgi-navy px-5 py-14 sm:px-10 lg:px-14 lg:py-20 text-white shadow-2xl">
           {/* Header Row */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
@@ -65,7 +65,7 @@ export function ServicesCarousel({
                   type="button"
                   onClick={() => scrollByCard("prev")}
                   aria-label="Précédent"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-white hover:text-sgi-navy transition-colors cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-none border border-white/20 bg-white/10 text-white hover:bg-white hover:text-sgi-navy transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
@@ -73,7 +73,7 @@ export function ServicesCarousel({
                   type="button"
                   onClick={() => scrollByCard("next")}
                   aria-label="Suivant"
-                  className="flex h-10 w-10 items-center justify-center rounded-full sgi-gradient-red text-white hover:opacity-90 transition-opacity cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -90,7 +90,7 @@ export function ServicesCarousel({
               <Link
                 key={svc.id}
                 href={`/metiers/${svc.slug}`}
-                className="group snap-start shrink-0 w-[85%] sm:w-[48%] lg:w-[32%] flex flex-col rounded-2xl bg-white text-sgi-navy overflow-hidden transition-transform duration-300 hover:-translate-y-1.5"
+                className="group snap-start shrink-0 w-[85%] sm:w-[48%] lg:w-[32%] flex flex-col rounded-none bg-white text-sgi-navy overflow-hidden transition-transform duration-300 hover:-translate-y-1.5"
               >
                 <div className="relative h-52 overflow-hidden bg-slate-200">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,7 +99,7 @@ export function ServicesCarousel({
                     alt={svc.title}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full sgi-gradient-red text-white shadow-lg transition-transform group-hover:scale-110">
+                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-lg transition-transform group-hover:scale-110">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

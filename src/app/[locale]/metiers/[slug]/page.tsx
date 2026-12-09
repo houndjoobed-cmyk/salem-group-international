@@ -57,7 +57,7 @@ export default async function ServiceDetailPage({
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8 space-y-6">
-              <div className="overflow-hidden rounded-[24px] border border-sgi-border sgi-card-shadow aspect-[16/9]">
+              <div className="overflow-hidden rounded-none border border-sgi-border sgi-card-shadow aspect-[16/9]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={
@@ -69,7 +69,7 @@ export default async function ServiceDetailPage({
                 />
               </div>
 
-              <div className="rounded-2xl border border-sgi-border bg-white p-6 sm:p-10 sgi-card-shadow space-y-4">
+              <div className="rounded-none border border-sgi-border bg-white p-6 sm:p-10 sgi-card-shadow space-y-4">
                 {paragraphs.map((p, idx) => (
                   <p
                     key={idx}
@@ -90,20 +90,20 @@ export default async function ServiceDetailPage({
             </div>
 
             <aside className="lg:col-span-4 space-y-6">
-              <div className="rounded-2xl bg-sgi-navy text-white p-7 space-y-4">
+              <div className="rounded-none bg-sgi-navy text-white p-7 space-y-4">
                 <h2 className="font-display text-xl font-black">
                   {t("ctaTitle")}
                 </h2>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full sgi-gradient-red px-6 py-3 text-xs font-extrabold text-white sgi-glow-red"
+                  className="inline-flex items-center gap-2 rounded-none sgi-gradient-red px-6 py-3 text-xs font-extrabold text-white sgi-glow-red"
                 >
                   <span>{t("ctaButton")}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              <div className="rounded-2xl border border-sgi-border bg-white p-6 space-y-3">
+              <div className="rounded-none border border-sgi-border bg-white p-6 space-y-3">
                 <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-sgi-navy">
                   {tNav("services")}
                 </h3>
@@ -112,7 +112,7 @@ export default async function ServiceDetailPage({
                     <Link
                       key={item.id}
                       href={`/metiers/${item.slug}`}
-                      className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                      className={`px-3.5 py-2.5 rounded-none text-xs font-bold transition-colors ${
                         item.slug === slug
                           ? "bg-sgi-blue text-white"
                           : "hover:bg-sgi-surface text-sgi-navy"

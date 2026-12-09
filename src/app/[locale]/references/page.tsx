@@ -63,7 +63,7 @@ export default async function ProjectsPage({
               <Link
                 key={proj.id}
                 href={`/references/${proj.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
+                className="group flex flex-col overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
               >
                 <div className="relative h-56 overflow-hidden bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,10 +75,10 @@ export default async function ProjectsPage({
                     alt={localized(proj, "title", locale)}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-sgi-navy/85 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                  <span className="absolute top-3 left-3 rounded-none bg-sgi-navy/85 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
                     {proj.period}
                   </span>
-                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full sgi-gradient-red text-white shadow-lg">
+                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-lg">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export default async function ProjectsPage({
       {/* Table of 6 Flagship Contracts */}
       <section className="py-12">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="rounded-3xl border border-sgi-border bg-white p-6 sm:p-8 sgi-card-shadow overflow-x-auto">
+          <div className="rounded-none border border-sgi-border bg-white p-6 sm:p-8 sgi-card-shadow overflow-x-auto">
             <h2 className="font-display text-2xl font-black text-sgi-navy mb-6">
               {t("tableTitle")}
             </h2>
@@ -162,7 +162,7 @@ export default async function ProjectsPage({
           </div>
 
           {/* Cumulative Bar Breakdown */}
-          <div className="rounded-3xl bg-sgi-navy text-white p-6 sm:p-10">
+          <div className="rounded-none bg-sgi-navy text-white p-6 sm:p-10">
             <h2 className="font-display text-2xl font-black mb-6">
               {t("cumulTitle")}
             </h2>

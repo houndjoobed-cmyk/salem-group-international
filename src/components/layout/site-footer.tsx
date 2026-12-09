@@ -64,14 +64,14 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
   }
 
   return (
-    <footer className="mt-16 bg-sgi-navy text-white rounded-t-[28px] sm:rounded-t-[40px] overflow-hidden">
+    <footer className="mt-16 bg-sgi-navy text-white rounded-none overflow-hidden">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         {/* Top Columns matching template */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-white/10">
           {/* Brand */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-xl bg-white p-1 shrink-0">
+              <div className="h-12 w-12 rounded-none bg-white p-1 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo-sgi.jpeg"
@@ -210,12 +210,12 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
                 name="email"
                 required
                 placeholder={t("newsletterPlaceholder")}
-                className="flex-1 rounded-full bg-white px-5 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue-bright"
+                className="flex-1 rounded-none bg-white px-5 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue-bright"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-full sgi-gradient-red px-7 py-3 text-sm font-bold text-white sgi-glow-red hover:opacity-95 transition-opacity disabled:opacity-60 cursor-pointer"
+                className="rounded-none sgi-gradient-red px-7 py-3 text-sm font-bold text-white sgi-glow-red hover:opacity-95 transition-opacity disabled:opacity-60 cursor-pointer"
               >
                 {t("newsletterBtn")}
               </button>

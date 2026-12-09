@@ -61,7 +61,7 @@ export default async function NewsDetailPage({
             </span>
           </div>
 
-          <div className="overflow-hidden rounded-[24px] border border-sgi-border sgi-card-shadow aspect-[16/9]">
+          <div className="overflow-hidden rounded-none border border-sgi-border sgi-card-shadow aspect-[16/9]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={
@@ -73,7 +73,7 @@ export default async function NewsDetailPage({
             />
           </div>
 
-          <article className="rounded-2xl border border-sgi-border bg-white p-6 sm:p-10 sgi-card-shadow space-y-4">
+          <article className="rounded-none border border-sgi-border bg-white p-6 sm:p-10 sgi-card-shadow space-y-4">
             {content.split("\n\n").map((paragraph, idx) => (
               <p
                 key={idx}

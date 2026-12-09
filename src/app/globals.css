@@ -3,8 +3,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --color-sgi-blue: #03469c;
   --color-sgi-blue-bright: #0077f6;
@@ -61,7 +61,7 @@
   --border: #e4e9f2;
   --input: #d9e1ef;
   --ring: #03469c;
-  --radius: 0.75rem;
+  --radius: 0px;
 }
 
 .dark {

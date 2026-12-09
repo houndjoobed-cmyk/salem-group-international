@@ -60,6 +60,7 @@ export default async function HomePage({
   const equipment = sectionsMap.equipment;
 
   const heroData = (hero?.data ?? {}) as {
+    slides?: string[];
     highlights?: Array<{
       titleFr: string;
       titleEn: string;
@@ -101,6 +102,7 @@ export default async function HomePage({
         imageUrl={
           hero?.imageUrl || "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg"
         }
+        slides={heroData.slides}
         highlights={heroData.highlights ?? []}
       />
 

@@ -13,7 +13,7 @@ export function AdminCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card text-card-foreground shadow-xs",
+        "rounded-none border border-border bg-card text-card-foreground shadow-xs",
         className
       )}
     >

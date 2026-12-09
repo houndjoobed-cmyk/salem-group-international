@@ -66,7 +66,7 @@ export function GalleryAndNewsSection({
       {/* Stacked Project Showcase matching Behance Gallery Section */}
       <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1380px] px-2 sm:px-6">
-          <div className="rounded-[28px] sm:rounded-[38px] bg-sgi-surface border border-sgi-border px-4 py-14 sm:px-10 lg:px-14 lg:py-20">
+          <div className="rounded-none bg-sgi-surface border border-sgi-border px-4 py-14 sm:px-10 lg:px-14 lg:py-20">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue">
                 {t("galleryEyebrow")}
@@ -83,7 +83,7 @@ export function GalleryAndNewsSection({
               {projects.slice(0, 3).map((proj) => (
                 <div
                   key={proj.id}
-                  className="showcase-card group relative overflow-hidden rounded-[24px] min-h-[300px] sm:min-h-[360px] flex items-end sm:items-center justify-end p-4 sm:p-8 lg:p-10 sgi-card-shadow"
+                  className="showcase-card group relative overflow-hidden rounded-none min-h-[300px] sm:min-h-[360px] flex items-end sm:items-center justify-end p-4 sm:p-8 lg:p-10 sgi-card-shadow"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -97,7 +97,7 @@ export function GalleryAndNewsSection({
                   <div className="absolute inset-0 bg-gradient-to-r from-sgi-navy/50 via-sgi-navy/25 to-sgi-navy/70" />
 
                   {/* Floating White Info Card on Right matching template */}
-                  <div className="relative z-10 w-full sm:w-[430px] rounded-2xl bg-white p-6 sm:p-7 shadow-2xl">
+                  <div className="relative z-10 w-full sm:w-[430px] rounded-none bg-white p-6 sm:p-7 shadow-2xl">
                     <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-sgi-blue">
                       <span>{proj.client}</span>
                       <span className="text-sgi-red">{proj.period}</span>
@@ -121,7 +121,7 @@ export function GalleryAndNewsSection({
                       <Link
                         href={`/references/${proj.slug}`}
                         aria-label={t("galleryViewProject")}
-                        className="flex h-10 w-10 items-center justify-center rounded-full sgi-gradient-red text-white shadow-md hover:scale-110 transition-transform shrink-0"
+                        className="flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-md hover:scale-110 transition-transform shrink-0"
                       >
                         <ArrowUpRight className="h-4 w-4" />
                       </Link>
@@ -134,7 +134,7 @@ export function GalleryAndNewsSection({
             <div className="mt-10 text-center">
               <Link
                 href="/references"
-                className="inline-flex items-center gap-2 rounded-full sgi-gradient-blue px-7 py-3 text-xs font-extrabold text-white sgi-glow-blue hover:opacity-95 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-none sgi-gradient-blue px-7 py-3 text-xs font-extrabold text-white sgi-glow-blue hover:opacity-95 transition-opacity"
               >
                 <span>{t("galleryAllProjects")}</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -160,10 +160,10 @@ export function GalleryAndNewsSection({
 
             <Link
               href="/actualites"
-              className="inline-flex items-center gap-2 rounded-full border border-sgi-border bg-white pl-5 pr-2 py-2 text-xs font-extrabold text-sgi-navy hover:border-sgi-blue transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-2 rounded-none border border-sgi-border bg-white pl-5 pr-2 py-2 text-xs font-extrabold text-sgi-navy hover:border-sgi-blue transition-colors self-start sm:self-auto"
             >
               <span>{t("newsAll")}</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full sgi-gradient-red text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-none sgi-gradient-red text-white">
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </Link>
@@ -174,7 +174,7 @@ export function GalleryAndNewsSection({
               <Link
                 key={post.id}
                 href={`/actualites/${post.slug}`}
-                className="group grid grid-cols-1 sm:grid-cols-12 overflow-hidden rounded-2xl border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1"
+                className="group grid grid-cols-1 sm:grid-cols-12 overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1"
               >
                 <div className="sm:col-span-5 h-48 sm:h-full overflow-hidden bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -207,7 +207,7 @@ export function GalleryAndNewsSection({
                     <span className="text-xs font-bold text-sgi-blue">
                       {t("newsReadMore")}
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-sgi-border text-sgi-navy group-hover:bg-sgi-red group-hover:text-white group-hover:border-sgi-red transition-colors">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-none border border-sgi-border text-sgi-navy group-hover:bg-sgi-red group-hover:text-white group-hover:border-sgi-red transition-colors">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>

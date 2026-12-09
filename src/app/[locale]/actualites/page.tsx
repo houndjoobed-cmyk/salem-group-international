@@ -51,7 +51,7 @@ export default async function NewsPage({
               <Link
                 key={post.id}
                 href={`/actualites/${post.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
+                className="group flex flex-col overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
               >
                 <div className="relative h-52 overflow-hidden bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

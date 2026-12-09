@@ -37,7 +37,7 @@ export function SiteHeader({ phone, companyName }: SiteHeaderProps) {
       <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-sgi-border bg-white p-1 shadow-xs">
+          <div className="relative h-12 w-12 overflow-hidden rounded-none border border-sgi-border bg-white p-1 shadow-xs">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-sgi.jpeg"
@@ -65,7 +65,7 @@ export function SiteHeader({ phone, companyName }: SiteHeaderProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                "px-3 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-colors",
+                "px-3 py-2 text-xs font-bold uppercase tracking-wider rounded-none transition-colors",
                 isActive(item.href)
                   ? "text-sgi-red bg-sgi-red/8"
                   : "text-sgi-navy/80 hover:text-sgi-blue hover:bg-sgi-surface"
@@ -122,10 +122,10 @@ export function SiteHeader({ phone, companyName }: SiteHeaderProps) {
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full sgi-gradient-red sgi-glow-red pl-4 pr-1.5 py-1.5 text-xs font-bold text-white transition-transform hover:scale-[1.02]"
+            className="hidden sm:inline-flex items-center gap-2 rounded-none sgi-gradient-red sgi-glow-red pl-4 pr-1.5 py-1.5 text-xs font-bold text-white transition-transform hover:scale-[1.02]"
           >
             <span>{t("quote")}</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-sgi-red">
+            <span className="flex h-7 w-7 items-center justify-center rounded-none bg-white text-sgi-red">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </Link>
@@ -134,7 +134,7 @@ export function SiteHeader({ phone, companyName }: SiteHeaderProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={t("menu")}
-            className="xl:hidden flex h-10 w-10 items-center justify-center rounded-full border border-sgi-border bg-sgi-surface text-sgi-navy"
+            className="xl:hidden flex h-10 w-10 items-center justify-center rounded-none border border-sgi-border bg-sgi-surface text-sgi-navy"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -155,7 +155,7 @@ export function SiteHeader({ phone, companyName }: SiteHeaderProps) {
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wide transition-colors",
+                  "px-4 py-3 rounded-none text-sm font-bold uppercase tracking-wide transition-colors",
                   isActive(item.href)
                     ? "bg-sgi-red/10 text-sgi-red"
                     : "text-sgi-navy hover:bg-sgi-surface"
@@ -174,7 +174,7 @@ export function SiteHeader({ phone, companyName }: SiteHeaderProps) {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-2 rounded-full sgi-gradient-red px-4 py-2 text-xs font-bold text-white"
+                className="inline-flex items-center gap-2 rounded-none sgi-gradient-red px-4 py-2 text-xs font-bold text-white"
               >
                 <span>{t("quote")}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />

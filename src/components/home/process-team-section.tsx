@@ -126,7 +126,7 @@ export function ProcessAndTeamSection({
             </div>
           </div>
 
-          <div className="team-list divide-y divide-sgi-border border-y border-sgi-border bg-white/80 backdrop-blur-xs rounded-2xl px-4 sm:px-8">
+          <div className="team-list divide-y divide-sgi-border border-y border-sgi-border bg-white/80 backdrop-blur-xs rounded-none px-4 sm:px-8">
             {team.map((member, idx) => (
               <button
                 key={member.id}
@@ -162,19 +162,19 @@ export function ProcessAndTeamSection({
             onClick={() => setSelectedMember(null)}
           >
             <div
-              className="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 sgi-card-shadow"
+              className="relative w-full max-w-lg rounded-none bg-white p-6 sm:p-8 sgi-card-shadow"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedMember(null)}
                 aria-label={tCommon("close")}
-                className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-sgi-border hover:bg-sgi-surface cursor-pointer"
+                className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-none border border-sgi-border hover:bg-sgi-surface cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
               <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-                <div className="h-28 w-28 rounded-2xl overflow-hidden shrink-0 border border-sgi-border">
+                <div className="h-28 w-28 rounded-none overflow-hidden shrink-0 border border-sgi-border">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={

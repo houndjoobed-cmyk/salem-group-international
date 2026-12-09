@@ -51,7 +51,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8 space-y-6">
-              <div className="overflow-hidden rounded-[24px] border border-sgi-border sgi-card-shadow aspect-[16/9]">
+              <div className="overflow-hidden rounded-none border border-sgi-border sgi-card-shadow aspect-[16/9]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={
@@ -63,7 +63,7 @@ export default async function ProjectDetailPage({
                 />
               </div>
 
-              <div className="rounded-2xl border border-sgi-border bg-white p-6 sm:p-8 sgi-card-shadow">
+              <div className="rounded-none border border-sgi-border bg-white p-6 sm:p-8 sgi-card-shadow">
                 <p className="text-base text-sgi-navy/90 leading-relaxed whitespace-pre-line">
                   {localized(project, "description", locale)}
                 </p>
@@ -74,7 +74,7 @@ export default async function ProjectDetailPage({
                   {project.images.map((img) => (
                     <div
                       key={img.id}
-                      className="overflow-hidden rounded-2xl border border-sgi-border bg-white sgi-card-shadow"
+                      className="overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({
             </div>
 
             <aside className="lg:col-span-4 space-y-6">
-              <div className="rounded-2xl border border-sgi-border bg-white p-6 sgi-card-shadow space-y-4">
+              <div className="rounded-none border border-sgi-border bg-white p-6 sgi-card-shadow space-y-4">
                 <div>
                   <div className="text-[11px] font-bold uppercase text-muted-foreground">
                     {t("clientLabel")}
@@ -144,7 +144,7 @@ export default async function ProjectDetailPage({
 
                 <Link
                   href="/contact"
-                  className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full sgi-gradient-red px-5 py-3 text-xs font-extrabold text-white sgi-glow-red"
+                  className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-none sgi-gradient-red px-5 py-3 text-xs font-extrabold text-white sgi-glow-red"
                 >
                   <span>{tNav("quote")}</span>
                   <ArrowUpRight className="h-4 w-4" />

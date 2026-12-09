@@ -42,7 +42,7 @@ export function GalleryGrid({ items }: { items: GalleryGridItem[] }) {
             type="button"
             onClick={() => setActiveCategory(cat)}
             className={cn(
-              "rounded-full px-5 py-2 text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer",
+              "rounded-none px-5 py-2 text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer",
               activeCategory === cat
                 ? "sgi-gradient-blue text-white sgi-glow-blue"
                 : "border border-sgi-border bg-white text-sgi-navy hover:border-sgi-blue"
@@ -60,7 +60,7 @@ export function GalleryGrid({ items }: { items: GalleryGridItem[] }) {
             key={item.id}
             type="button"
             onClick={() => setSelected(item)}
-            className="group relative overflow-hidden rounded-2xl border border-sgi-border bg-white sgi-card-shadow text-left cursor-pointer"
+            className="group relative overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow text-left cursor-pointer"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -70,7 +70,7 @@ export function GalleryGrid({ items }: { items: GalleryGridItem[] }) {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-sgi-navy/0 group-hover:bg-sgi-navy/35 transition-colors flex items-center justify-center">
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity flex h-11 w-11 items-center justify-center rounded-full bg-white text-sgi-navy shadow-lg">
+                <span className="opacity-0 group-hover:opacity-100 transition-opacity flex h-11 w-11 items-center justify-center rounded-none bg-white text-sgi-navy shadow-lg">
                   <ZoomIn className="h-5 w-5" />
                 </span>
               </div>
@@ -79,7 +79,7 @@ export function GalleryGrid({ items }: { items: GalleryGridItem[] }) {
               <p className="text-xs font-bold text-sgi-navy line-clamp-1">
                 {item.caption}
               </p>
-              <span className="shrink-0 rounded-full bg-sgi-surface px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-sgi-blue">
+              <span className="shrink-0 rounded-none bg-sgi-surface px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-sgi-blue">
                 {item.category}
               </span>
             </div>
@@ -94,14 +94,14 @@ export function GalleryGrid({ items }: { items: GalleryGridItem[] }) {
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative max-w-4xl w-full rounded-3xl bg-white overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full rounded-none bg-white overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelected(null)}
               aria-label={tCommon("close")}
-              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-sgi-navy shadow-md hover:bg-sgi-red hover:text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-none bg-white/90 text-sgi-navy shadow-md hover:bg-sgi-red hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -115,7 +115,7 @@ export function GalleryGrid({ items }: { items: GalleryGridItem[] }) {
               <p className="font-display text-sm sm:text-base font-extrabold text-sgi-navy">
                 {selected.caption}
               </p>
-              <span className="rounded-full bg-sgi-blue/10 px-3 py-1 text-xs font-bold uppercase text-sgi-blue">
+              <span className="rounded-none bg-sgi-blue/10 px-3 py-1 text-xs font-bold uppercase text-sgi-blue">
                 {selected.category}
               </span>
             </div>

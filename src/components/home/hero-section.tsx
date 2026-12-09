@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Link } from "@/i18n/navigation";
@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   HardHat,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(useGSAP);
 
@@ -29,10 +30,18 @@ interface HeroSectionProps {
   ctaLabel: string;
   ctaHref: string;
   imageUrl: string;
+  slides?: string[];
   highlights: HighlightItem[];
 }
 
 const ICONS = [Gauge, Award, ShieldCheck, HardHat];
+
+const DEFAULT_SLIDES = [
+  "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg",
+  "/images/chantiers/betonnage-terre-plein-toupie.jpeg",
+  "/images/chantiers/bassin-retention-eau-panoramique.jpeg",
+  "/images/chantiers/prefabrication-sous-hangar.jpeg",
+];
 
 export function HeroSection({
   locale,
@@ -42,108 +51,155 @@ export function HeroSection({
   ctaLabel,
   ctaHref,
   imageUrl,
+  slides,
   highlights,
 }: HeroSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const slideList = (() => {
+    const base = slides && slides.length > 0 ? slides : DEFAULT_SLIDES;
+    const merged = [imageUrl, ...base].filter(Boolean);
+    return Array.from(new Set(merged));
+  })();
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (slideList.length <= 1 || paused) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slideList.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [slideList.length, paused]);
 
   useGSAP(
     () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(".hero-stagger", {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
+        duration: 0.7,
+        stagger: 0.08,
       }).from(
         ".hero-card",
         {
-          y: 30,
+          y: 24,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.6,
           stagger: 0.08,
         },
-        "-=0.35"
+        "-=0.3"
       );
     },
     { scope: containerRef }
   );
 
   return (
-    <section ref={containerRef} className="pt-4 pb-10">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        {/* Main Hero Rounded Frame */}
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] min-h-[520px] sm:min-h-[580px] flex items-center justify-center shadow-2xl">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={imageUrl || "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg"}
-            alt={title}
-            className="absolute inset-0 h-full w-full object-cover scale-[1.02]"
-          />
-          {/* Deep SGI Navy + Blue radial/linear overlay */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(7,26,61,0.72) 0%, rgba(3,70,156,0.52) 55%, rgba(7,26,61,0.84) 100%)",
-            }}
-          />
+    <section ref={containerRef} className="w-full">
+      {/* Full-width Hero Banner matching screenshot: deep navy left, sharp photos right, auto-carousel */}
+      <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="relative w-full overflow-hidden rounded-none bg-[#071A3D] min-h-[520px] lg:min-h-[600px] flex items-center"
+      >
+        {/* Auto-fading slide images */}
+        <div className="absolute inset-0">
+          {slideList.map((src, idx) => (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              key={src}
+              src={src}
+              alt={`${title} - ${idx + 1}`}
+              className={cn(
+                "absolute inset-y-0 right-0 h-full w-full lg:w-[72%] object-cover object-center transition-opacity duration-700 ease-in-out",
+                idx === activeIndex ? "opacity-100" : "opacity-0"
+              )}
+            />
+          ))}
+        </div>
 
-          {/* Decorative Blueprint Grid lines */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-15"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-              backgroundSize: "72px 72px",
-            }}
-          />
+        {/* Smooth horizontal fade from deep SGI navy on the left to crisp photo on the right (no grid) */}
+        <div
+          className="pointer-events-none absolute inset-0 hidden lg:block"
+          style={{
+            background:
+              "linear-gradient(90deg, #071A3D 0%, #071A3D 33%, rgba(7,26,61,0.92) 45%, rgba(7,26,61,0.45) 62%, rgba(7,26,61,0.08) 80%, transparent 100%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 lg:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(7,26,61,0.86) 0%, rgba(7,26,61,0.68) 55%, rgba(7,26,61,0.88) 100%)",
+          }}
+        />
 
-          {/* Centered Content */}
-          <div className="relative z-10 mx-auto max-w-4xl px-6 py-20 text-center text-white">
-            <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.24em] backdrop-blur-md mb-6">
+        {/* Left-aligned Hero Content */}
+        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+          <div className="max-w-xl text-white">
+            <div className="hero-stagger inline-flex items-center gap-2 border border-white/25 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] mb-5">
               <span className="h-2 w-2 rounded-full bg-sgi-red-bright" />
               <span>{badge}</span>
             </div>
 
-            <h1 className="hero-stagger font-display text-3xl sm:text-5xl lg:text-[56px] font-black leading-[1.08] tracking-tight text-white">
+            <h1 className="hero-stagger font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.1] tracking-tight text-white">
               {title}
             </h1>
 
-            <p className="hero-stagger mt-5 mx-auto max-w-2xl text-sm sm:text-base text-white/85 leading-relaxed">
+            <p className="hero-stagger mt-4 max-w-lg text-sm sm:text-base text-white/85 leading-relaxed">
               {subtitle}
             </p>
 
-            <div className="hero-stagger mt-8 flex flex-wrap items-center justify-center gap-4">
+            {/* Two square buttons side by side matching reference screenshot */}
+            <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={ctaHref || "/contact"}
-                className="inline-flex items-center gap-3 rounded-full bg-white pl-6 pr-2 py-2 text-sm font-extrabold text-sgi-navy shadow-xl hover:scale-[1.03] transition-transform"
+                className="inline-flex items-center justify-center rounded-none bg-sgi-red hover:bg-red-700 px-7 py-3.5 text-sm font-semibold text-white transition-colors"
               >
-                <span>{ctaLabel}</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full sgi-gradient-red text-white">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
+                {ctaLabel}
               </Link>
               <Link
                 href="/metiers/extrusion-beton"
-                className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+                className="inline-flex items-center justify-center rounded-none border border-white/60 bg-transparent hover:bg-white/10 px-7 py-3.5 text-sm font-semibold text-white transition-colors"
               >
-                <span>
-                  {locale === "en" ? "Concrete Extrusion" : "Extrusion béton"}
-                </span>
+                {locale === "en" ? "Concrete Extrusion" : "Extrusion béton"}
               </Link>
             </div>
           </div>
-
-          {/* Right Vertical Dots matching template */}
-          <div className="hidden md:flex flex-col gap-2.5 absolute right-6 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/15 p-2 backdrop-blur-sm">
-            <span className="h-2.5 w-2.5 rounded-full bg-white" />
-            <span className="h-2 w-2 rounded-full bg-white/45" />
-            <span className="h-2 w-2 rounded-full bg-white/45" />
-          </div>
         </div>
 
-        {/* 4 Overlapping Highlight Cards */}
-        <div className="relative z-20 mx-auto -mt-12 max-w-[1220px] px-2 sm:px-6">
+        {/* Centered Bottom Pagination Pill matching screenshot */}
+        {slideList.length > 1 && (
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 rounded-full bg-black/45 px-4 py-2 backdrop-blur-sm">
+            {slideList.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={cn(
+                  "h-2.5 w-2.5 rounded-full transition-all cursor-pointer",
+                  idx === activeIndex
+                    ? "bg-white scale-110"
+                    : "border border-white/80 bg-transparent hover:bg-white/40"
+                )}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* 4 Highlight Cards cleanly below Hero with square borders */}
+      <div className="bg-sgi-surface/70 border-b border-sgi-border py-10">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.slice(0, 4).map((item, idx) => {
               const Icon = ICONS[idx % ICONS.length];
@@ -152,10 +208,10 @@ export function HeroSection({
               return (
                 <div
                   key={idx}
-                  className="hero-card group relative flex flex-col justify-between rounded-2xl border border-sgi-border bg-white p-6 sgi-card-shadow transition-transform duration-300 hover:-translate-y-1"
+                  className="hero-card group relative flex flex-col justify-between rounded-none border border-sgi-border bg-white p-6 sgi-card-shadow transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div>
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sgi-blue/8 text-sgi-blue group-hover:bg-sgi-red/10 group-hover:text-sgi-red transition-colors">
+                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-none bg-sgi-blue/8 text-sgi-blue group-hover:bg-sgi-red/10 group-hover:text-sgi-red transition-colors">
                       <Icon className="h-6 w-6" />
                     </div>
                     <h2 className="font-display text-base font-extrabold text-sgi-navy">
@@ -169,7 +225,7 @@ export function HeroSection({
                     <Link
                       href="/metiers"
                       aria-label={cardTitle}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-sgi-border text-sgi-navy group-hover:border-sgi-red group-hover:bg-sgi-red group-hover:text-white transition-colors"
+                      className="flex h-8 w-8 items-center justify-center rounded-none border border-sgi-border text-sgi-navy group-hover:border-sgi-red group-hover:bg-sgi-red group-hover:text-white transition-colors"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>

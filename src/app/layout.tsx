@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = localFont({
-  src: "./fonts/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
-  weight: "100 900",
-  display: "swap",
-});
-
-const montserrat = localFont({
-  src: "./fonts/montserrat-latin-wght-normal.woff2",
-  variable: "--font-montserrat",
-  weight: "100 900",
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/poppins-latin-800-normal.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/poppins-latin-900-normal.woff2", weight: "900", style: "normal" },
+  ],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -28,12 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="fr"
-      suppressHydrationWarning
-      className={`${inter.variable} ${montserrat.variable}`}
-    >
-      <body className="min-h-screen bg-background text-foreground antialiased">
+    <html lang="fr" suppressHydrationWarning className={poppins.variable}>
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         {children}
       </body>
     </html>

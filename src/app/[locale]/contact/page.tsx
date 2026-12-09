@@ -73,7 +73,7 @@ export default async function ContactPage({
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-3xl bg-sgi-navy text-white p-7 sm:p-8 space-y-5 shadow-xl">
+              <div className="rounded-none bg-sgi-navy text-white p-7 sm:p-8 space-y-5 shadow-xl">
                 <h2 className="font-display text-xl font-black">
                   {t("infoTitle")}
                 </h2>
@@ -174,7 +174,7 @@ export default async function ContactPage({
               </div>
 
               {/* Embedded Google Map */}
-              <div className="overflow-hidden rounded-3xl border border-sgi-border bg-white sgi-card-shadow h-64">
+              <div className="overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow h-64">
                 <iframe
                   title="SALEM GROUP INTERNATIONAL Map"
                   src={mapUrl}

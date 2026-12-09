@@ -34,13 +34,13 @@ export function ContactForm({ services }: ContactFormProps) {
   }
 
   return (
-    <div className="rounded-3xl border border-sgi-border bg-white p-6 sm:p-10 sgi-card-shadow">
+    <div className="rounded-none border border-sgi-border bg-white p-6 sm:p-10 sgi-card-shadow">
       <h2 className="font-display text-2xl font-black text-sgi-navy mb-6">
         {t("formTitle")}
       </h2>
 
       {status === "success" && (
-        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+        <div className="mb-6 flex items-start gap-3 rounded-none border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
           <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
             <div className="font-display text-sm font-extrabold">
@@ -52,7 +52,7 @@ export function ContactForm({ services }: ContactFormProps) {
       )}
 
       {status === "error" && (
-        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">
+        <div className="mb-6 flex items-start gap-3 rounded-none border border-red-200 bg-red-50 p-4 text-red-900">
           <AlertCircle className="h-5 w-5 text-sgi-red shrink-0 mt-0.5" />
           <p className="text-xs">{t("errorDesc")}</p>
         </div>
@@ -76,7 +76,7 @@ export function ContactForm({ services }: ContactFormProps) {
               name="name"
               required
               placeholder={t("namePlaceholder")}
-              className="w-full rounded-xl border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue"
+              className="w-full rounded-none border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue"
             />
           </div>
 
@@ -93,7 +93,7 @@ export function ContactForm({ services }: ContactFormProps) {
               type="email"
               required
               placeholder={t("emailPlaceholder")}
-              className="w-full rounded-xl border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue"
+              className="w-full rounded-none border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue"
             />
           </div>
         </div>
@@ -110,7 +110,7 @@ export function ContactForm({ services }: ContactFormProps) {
               id="contact-phone"
               name="phone"
               placeholder={t("phonePlaceholder")}
-              className="w-full rounded-xl border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue"
+              className="w-full rounded-none border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue"
             />
           </div>
 
@@ -125,7 +125,7 @@ export function ContactForm({ services }: ContactFormProps) {
               id="contact-service"
               name="service"
               defaultValue=""
-              className="w-full rounded-xl border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy focus:outline-none focus:ring-2 focus:ring-sgi-blue"
+              className="w-full rounded-none border border-sgi-border bg-sgi-surface px-4 py-3 text-sm text-sgi-navy focus:outline-none focus:ring-2 focus:ring-sgi-blue"
             >
               <option value="">{t("servicePlaceholder")}</option>
               {services.map((svc) => (
@@ -173,7 +173,7 @@ export function ContactForm({ services }: ContactFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2.5 rounded-full sgi-gradient-red sgi-glow-red px-7 py-3.5 text-sm font-extrabold text-white hover:opacity-95 transition-opacity disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-2.5 rounded-none sgi-gradient-red sgi-glow-red px-7 py-3.5 text-sm font-extrabold text-white hover:opacity-95 transition-opacity disabled:opacity-60 cursor-pointer"
         >
           <Send className="h-4 w-4" />
           <span>{submitting ? t("sending") : t("submit")}</span>

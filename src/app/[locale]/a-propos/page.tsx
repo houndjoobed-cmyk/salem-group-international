@@ -116,7 +116,7 @@ export default async function AboutPage({
                 {stats.map((st) => (
                   <div
                     key={st.id}
-                    className="rounded-2xl border border-sgi-border bg-white p-4 sgi-card-shadow"
+                    className="rounded-none border border-sgi-border bg-white p-4 sgi-card-shadow"
                   >
                     <div className="font-display text-2xl font-black text-sgi-blue">
                       {st.value}
@@ -131,7 +131,7 @@ export default async function AboutPage({
                 ))}
               </div>
             </div>
-            <div className="lg:col-span-6 overflow-hidden rounded-[28px] border border-sgi-border sgi-card-shadow aspect-[16/10]">
+            <div className="lg:col-span-6 overflow-hidden rounded-none border border-sgi-border sgi-card-shadow aspect-[16/10]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={
@@ -162,9 +162,9 @@ export default async function AboutPage({
             {timeline.map((ev) => (
               <div
                 key={ev.id}
-                className="rounded-2xl border border-sgi-border bg-sgi-surface p-6"
+                className="rounded-none border border-sgi-border bg-sgi-surface p-6"
               >
-                <span className="inline-block rounded-full sgi-gradient-red px-3.5 py-1 text-xs font-extrabold text-white mb-3">
+                <span className="inline-block rounded-none sgi-gradient-red px-3.5 py-1 text-xs font-extrabold text-white mb-3">
                   {ev.year}
                 </span>
                 <p className="text-sm text-sgi-navy leading-relaxed font-medium">
@@ -179,7 +179,7 @@ export default async function AboutPage({
       {/* QHSE Section */}
       <section className="py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[28px] bg-sgi-navy p-8 sm:p-12 text-white">
+          <div className="rounded-none bg-sgi-navy p-8 sm:p-12 text-white">
             <div className="max-w-2xl mb-8">
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue-bright">
                 {t("qhseEyebrow")}
@@ -198,7 +198,7 @@ export default async function AboutPage({
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-white/12 bg-sgi-navy-card p-6"
+                    className="rounded-none border border-white/12 bg-sgi-navy-card p-6"
                   >
                     <Icon className="h-7 w-7 text-sgi-red-bright mb-3" />
                     <h3 className="font-display text-base font-extrabold">
@@ -229,7 +229,7 @@ export default async function AboutPage({
               {(equipData.items ?? []).map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-sgi-border bg-white p-6 sgi-card-shadow"
+                  className="rounded-none border border-sgi-border bg-white p-6 sgi-card-shadow"
                 >
                   <Truck className="h-6 w-6 text-sgi-blue mb-3" />
                   <h3 className="font-display text-base font-extrabold text-sgi-navy">
@@ -244,7 +244,7 @@ export default async function AboutPage({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 rounded-2xl border border-sgi-border bg-white p-6 sm:p-8 sgi-card-shadow">
+            <div className="lg:col-span-7 rounded-none border border-sgi-border bg-white p-6 sm:p-8 sgi-card-shadow">
               <div className="flex items-center gap-2 text-sgi-blue mb-4">
                 <Users className="h-5 w-5" />
                 <h3 className="font-display text-xl font-black text-sgi-navy">
@@ -277,7 +277,7 @@ export default async function AboutPage({
             </div>
 
             {settings && (
-              <div className="lg:col-span-5 rounded-2xl border border-sgi-border bg-sgi-surface p-6 sm:p-8">
+              <div className="lg:col-span-5 rounded-none border border-sgi-border bg-sgi-surface p-6 sm:p-8">
                 <span className="text-xs font-extrabold uppercase tracking-widest text-sgi-red">
                   {t("legalEyebrow")}
                 </span>
