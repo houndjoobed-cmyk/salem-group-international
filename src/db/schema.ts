@@ -7,6 +7,7 @@ import {
   boolean,
   timestamp,
   jsonb,
+  index,
 } from "drizzle-orm/pg-core";
 
 export const adminUsers = pgTable("admin_users", {
@@ -211,3 +212,25 @@ export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   email: text("email").notNull().unique(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+export const pageViews = pgTable(
+  "page_views",
+  {
+    id: serial("id").primaryKey(),
+    visitorId: text("visitor_id").notNull(),
+    sessionId: text("session_id").notNull(),
+    path: text("path").notNull(),
+    locale: text("locale").default("fr").notNull(),
+    referrer: text("referrer").default("").notNull(),
+    deviceType: text("device_type").default("desktop").notNull(),
+    browser: text("browser").default("Autre").notNull(),
+    durationMs: integer("duration_ms").default(0).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("page_views_created_at_idx").on(table.createdAt),
+    index("page_views_session_id_idx").on(table.sessionId),
+    index("page_views_visitor_id_idx").on(table.visitorId),
+    index("page_views_path_idx").on(table.path),
+  ]
+);

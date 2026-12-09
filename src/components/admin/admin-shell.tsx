@@ -8,6 +8,7 @@ import { logoutAction } from "@/app/admin/actions/auth";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
+  Activity,
   FileText,
   BarChart3,
   Briefcase,
@@ -33,6 +34,7 @@ import {
 
 const NAV_LINKS = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
+  { href: "/admin/analytics", label: "Statistiques & Trafic", icon: Activity },
   { href: "/admin/sections", label: "Sections d'accueil", icon: FileText },
   { href: "/admin/stats", label: "Chiffres clés", icon: BarChart3 },
   { href: "/admin/services", label: "Métiers / Services", icon: Briefcase },

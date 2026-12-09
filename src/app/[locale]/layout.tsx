@@ -8,6 +8,7 @@ import { SiteLoader } from "@/components/shared/site-loader";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
+import { AnalyticsTracker } from "@/components/shared/analytics-tracker";
 
 export default async function LocaleLayout({
   children,
@@ -46,6 +47,7 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
       <LenisProvider>
+        <AnalyticsTracker />
         <SiteLoader />
         <div className="flex min-h-screen flex-col sgi-noise-bg">
           <SiteHeader

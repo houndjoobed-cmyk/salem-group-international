@@ -12,6 +12,7 @@ import {
   galleryItems,
   newsletterSubscribers,
   pageSections,
+  pageViews,
   partners,
   posts,
   processSteps,
@@ -516,5 +517,13 @@ export async function changeAdminPasswordAction(input: {
     .set({ passwordHash: nextHash })
     .where(eq(adminUsers.id, user.id));
 
+  return { ok: true };
+}
+
+export async function clearAnalyticsAction() {
+  await requireAdminSession();
+  await db.delete(pageViews);
+  revalidatePath("/admin");
+  revalidatePath("/admin/analytics");
   return { ok: true };
 }
