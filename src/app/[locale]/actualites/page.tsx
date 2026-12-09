@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getPublishedPosts } from "@/lib/data/public";
+import { localized } from "@/lib/i18n-helpers";
+import { PageBanner } from "@/components/shared/page-banner";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title:
+      locale === "en"
+        ? "News | SALEM GROUP INTERNATIONAL"
+        : "Actualités | SALEM GROUP INTERNATIONAL",
+  };
+}
+
+export default async function NewsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations("newsPage");
+  const tHome = await getTranslations("home");
+  const tNav = await getTranslations("nav");
+
+  const postRows = await getPublishedPosts();
+
+  return (
+    <>
+      <PageBanner
+        badge={t("badge")}
+        title={t("title")}
+        subtitle={t("subtitle")}
+        breadcrumbCurrent={tNav("news")}
+        homeLabel={tNav("home")}
+      />
+
+      <section className="py-10">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {postRows.map((post) => (
+              <Link
+                key={post.id}
+                href={`/actualites/${post.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
+              >
+                <div className="relative h-52 overflow-hidden bg-slate-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={
+                      post.coverUrl ||
+                      "/images/chantiers/pose-bordures-voirie-01.jpeg"
+                    }
+                    alt={localized(post, "title", locale)}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex-1 p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-bold text-sgi-red">
+                      <CalendarDays className="h-3.5 w-3.5" />
+                      <span>
+                        {post.publishedAt.toLocaleDateString(
+                          locale === "en" ? "en-US" : "fr-FR",
+                          { year: "numeric", month: "long", day: "numeric" }
+                        )}
+                      </span>
+                    </div>
+                    <h2 className="mt-2 font-display text-lg font-black text-sgi-navy leading-snug group-hover:text-sgi-blue transition-colors">
+                      {localized(post, "title", locale)}
+                    </h2>
+                    <p className="mt-2.5 text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                      {localized(post, "excerpt", locale)}
+                    </p>
+                  </div>
+                  <div className="mt-5 pt-4 border-t border-sgi-border flex items-center justify-between text-xs font-bold text-sgi-blue">
+                    <span>{tHome("newsReadMore")}</span>
+                    <ArrowUpRight className="h-4 w-4 text-sgi-red" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
