@@ -102,6 +102,9 @@ export default async function AboutPage({
         subtitle={t("subtitle")}
         breadcrumbCurrent={tNav("about")}
         homeLabel={tNav("home")}
+        imageUrl={
+          about?.imageUrl || "/images/chantiers/betonnage-terre-plein-toupie.jpeg"
+        }
       />
 
       {/* Intro + Stats */}

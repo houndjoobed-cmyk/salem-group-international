@@ -51,6 +51,9 @@ export default async function ServiceDetailPage({
         subtitle={localized(service, "excerpt", locale)}
         breadcrumbCurrent={title}
         homeLabel={tNav("home")}
+        imageUrl={
+          service.imageUrl || "/images/chantiers/caniveau-coule-en-place-01.jpeg"
+        }
       />
 
       <section className="py-12">

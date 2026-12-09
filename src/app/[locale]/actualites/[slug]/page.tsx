@@ -46,6 +46,9 @@ export default async function NewsDetailPage({
         subtitle={localized(post, "excerpt", locale)}
         breadcrumbCurrent={tNav("news")}
         homeLabel={tNav("home")}
+        imageUrl={
+          post.coverUrl || "/images/chantiers/pose-bordures-voirie-01.jpeg"
+        }
       />
 
       <section className="py-12">

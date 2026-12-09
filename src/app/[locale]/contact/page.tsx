@@ -58,6 +58,7 @@ export default async function ContactPage({
         subtitle={t("subtitle")}
         breadcrumbCurrent={tNav("contact")}
         homeLabel={tNav("home")}
+        imageUrl="/images/chantiers/equipe-prefabrication-hangar.jpeg"
       />
 
       <section className="py-10">

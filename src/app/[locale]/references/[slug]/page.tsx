@@ -45,6 +45,10 @@ export default async function ProjectDetailPage({
         subtitle={`${project.period} • ${project.location}`}
         breadcrumbCurrent={project.client}
         homeLabel={tNav("home")}
+        imageUrl={
+          project.coverUrl ||
+          "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg"
+        }
       />
 
       <section className="py-12">

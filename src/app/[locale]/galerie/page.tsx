@@ -40,6 +40,7 @@ export default async function GalleryPage({
         subtitle={t("subtitle")}
         breadcrumbCurrent={tNav("gallery")}
         homeLabel={tNav("home")}
+        imageUrl="/images/chantiers/pavage-finition-paves-11cm.jpeg"
       />
 
       <section className="py-10">

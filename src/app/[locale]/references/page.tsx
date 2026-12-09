@@ -53,6 +53,7 @@ export default async function ProjectsPage({
         subtitle={t("subtitle")}
         breadcrumbCurrent={tNav("projects")}
         homeLabel={tNav("home")}
+        imageUrl="/images/chantiers/bassin-retention-eau-panoramique.jpeg"
       />
 
       {/* Project Cards */}

@@ -54,6 +54,7 @@ export default async function ServicesPage({
         subtitle={t("subtitle")}
         breadcrumbCurrent={tNav("services")}
         homeLabel={tNav("home")}
+        imageUrl="/images/chantiers/pose-bordures-voirie-01.jpeg"
       />
 
       {/* Services Grid */}

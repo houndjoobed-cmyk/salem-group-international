@@ -42,6 +42,7 @@ export default async function NewsPage({
         subtitle={t("subtitle")}
         breadcrumbCurrent={tNav("news")}
         homeLabel={tNav("home")}
+        imageUrl="/images/chantiers/prefabrication-sous-hangar.jpeg"
       />
 
       <section className="py-10">
