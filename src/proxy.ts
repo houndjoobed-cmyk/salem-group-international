@@ -7,19 +7,19 @@ const handleI18nRouting = createMiddleware(routing);
 
 const NOINDEX_HEADER = "noindex, nofollow, noarchive";
 
-function getPortalSlug(): string {
-  return (process.env.ADMIN_PORTAL_SLUG || "sgi-portail-8x4k9m").replace(
-    /^\/+|\/+$/g,
-    ""
-  );
+function getPortalSlug(): string | null {
+  const raw = process.env.ADMIN_PORTAL_SLUG?.trim().replace(/^\/+|\/+$/g, "");
+  return raw ? raw : null;
 }
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const portalSlug = getPortalSlug();
-  const portalPath = `/${portalSlug}`;
 
-  if (pathname === portalPath || pathname === `${portalPath}/`) {
+  if (
+    portalSlug &&
+    (pathname === `/${portalSlug}` || pathname === `/${portalSlug}/`)
+  ) {
     const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
     const session = token ? await verifySessionToken(token) : null;
 
