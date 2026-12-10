@@ -5,6 +5,7 @@ import { localized } from "@/lib/i18n-helpers";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ContactForm } from "@/components/contact/contact-form";
 import { MapPin, Phone, Mail, Clock, ShieldCheck, Mailbox } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -63,17 +64,18 @@ export default async function ContactPage({
 
       <section className="py-10">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7">
-              <ContactForm
-                services={serviceRows.map((s) => ({
-                  slug: s.slug,
-                  title: localized(s, "title", locale),
-                }))}
-              />
-            </div>
+          <ScrollReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="reveal-item lg:col-span-7">
+                <ContactForm
+                  services={serviceRows.map((s) => ({
+                    slug: s.slug,
+                    title: localized(s, "title", locale),
+                  }))}
+                />
+              </div>
 
-            <div className="lg:col-span-5 space-y-6">
+              <div className="reveal-item lg:col-span-5 space-y-6">
               <div className="rounded-none bg-sgi-navy text-white p-7 sm:p-8 space-y-5 shadow-xl">
                 <h2 className="font-display text-xl font-black">
                   {t("infoTitle")}
@@ -184,8 +186,9 @@ export default async function ContactPage({
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </>

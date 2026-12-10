@@ -10,6 +10,9 @@ import {
 import { localized } from "@/lib/i18n-helpers";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ShieldCheck, Leaf, Clock, Award, Truck, Users } from "lucide-react";
+import { AnimatedCounter } from "@/components/motion/animated-counter";
+import { CharReveal } from "@/components/motion/char-reveal";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -122,10 +125,12 @@ export default async function AboutPage({
                     className="rounded-none border border-sgi-border bg-white p-4 sgi-card-shadow"
                   >
                     <div className="font-display text-2xl font-black text-sgi-blue">
-                      {st.value}
-                      <span className="text-sgi-red text-base ml-0.5">
-                        {st.suffix}
-                      </span>
+                      <AnimatedCounter
+                        value={st.value}
+                        suffix={st.suffix}
+                        locale={locale}
+                        suffixClassName="text-sgi-red text-base ml-0.5"
+                      />
                     </div>
                     <div className="text-[11px] text-muted-foreground font-medium mt-1">
                       {localized(st, "label", locale)}
@@ -156,26 +161,30 @@ export default async function AboutPage({
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue">
               {t("timelineEyebrow")}
             </span>
-            <h2 className="mt-2 font-display text-3xl font-black text-sgi-navy">
-              {t("timelineTitle")}
-            </h2>
+            <CharReveal
+              as="h2"
+              text={t("timelineTitle")}
+              className="mt-2 font-display text-3xl font-black text-sgi-navy"
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {timeline.map((ev) => (
-              <div
-                key={ev.id}
-                className="rounded-none border border-sgi-border bg-sgi-surface p-6"
-              >
-                <span className="inline-block rounded-none sgi-gradient-red px-3.5 py-1 text-xs font-extrabold text-white mb-3">
-                  {ev.year}
-                </span>
-                <p className="text-sm text-sgi-navy leading-relaxed font-medium">
-                  {localized(ev, "text", locale)}
-                </p>
-              </div>
-            ))}
-          </div>
+          <ScrollReveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {timeline.map((ev) => (
+                <div
+                  key={ev.id}
+                  className="reveal-item rounded-none border border-sgi-border bg-sgi-surface p-6"
+                >
+                  <span className="inline-block rounded-none sgi-gradient-red px-3.5 py-1 text-xs font-extrabold text-white mb-3">
+                    {ev.year}
+                  </span>
+                  <p className="text-sm text-sgi-navy leading-relaxed font-medium">
+                    {localized(ev, "text", locale)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 

@@ -152,18 +152,13 @@
     "hoursLabel": "Working Hours"
   },
   "footer": {
-    "companyCol": "Company",
-    "servicesCol": "Services",
-    "hoursCol": "Working Hours",
-    "contactCol": "Contact Us",
-    "newsletterTitle": "Subscribe to our newsletter, Stay always in touch!",
-    "newsletterPlaceholder": "Your email address",
-    "newsletterBtn": "Sign Up",
-    "newsletterSuccess": "Thank you! You are subscribed to our updates.",
-    "newsletterExists": "This email is already subscribed.",
-    "newsletterError": "Please enter a valid email address.",
+    "brandSummary": "Beninese civil construction firm based in Abomey-Calavi since 2008, specializing in stormwater drainage, urban roads, precast concrete, and slipform extrusion.",
+    "quickLinksCol": "Quick Links",
+    "servicesCol": "Our Services",
+    "contactHqCol": "Contact & HQ",
+    "capitalLabel": "Capital",
     "rights": "All rights reserved.",
-    "adminLink": "Admin Dashboard"
+    "adminLink": "Admin"
   },
   "common": {
     "loading": "Loading...",

@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { AnalyticsTracker } from "@/components/shared/analytics-tracker";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 
 export default async function LocaleLayout({
   children,
@@ -39,14 +40,18 @@ export default async function LocaleLayout({
     postalBox: "072 BP 315 Cotonou",
     rccm: "RB/ABC/20 B 3072",
     ifu: "3202011407033",
+    capital: "5 000 000 FCFA",
     hoursFr: "Lun – Ven : 08h00 – 18h00",
     hoursEn: "Mon – Fri: 08:00 AM – 06:00 PM",
     whatsappUrl: "https://wa.me/22995719562",
+    facebookUrl: "",
+    linkedinUrl: "",
   };
 
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
       <LenisProvider>
+        <ScrollProgress />
         <AnalyticsTracker />
         <SiteLoader />
         <div className="flex min-h-screen flex-col sgi-noise-bg">

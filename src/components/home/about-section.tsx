@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, CheckCircle2, PhoneCall } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CharReveal } from "@/components/motion/char-reveal";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -61,6 +62,20 @@ export function AboutSection({
           once: true,
         },
       });
+      gsap.fromTo(
+        ".about-parallax-img",
+        { yPercent: -6 },
+        {
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".about-parallax-wrap",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1,
+          },
+        }
+      );
     },
     { scope: sectionRef }
   );
@@ -78,12 +93,12 @@ export function AboutSection({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           {/* Left: Asymmetric Photo Collage matching template */}
           <div className="about-reveal lg:col-span-6 relative">
-            <div className="relative rounded-none overflow-hidden sgi-card-shadow border border-sgi-border aspect-[4/4.2] bg-sgi-surface">
+            <div className="about-parallax-wrap relative rounded-none overflow-hidden sgi-card-shadow border border-sgi-border aspect-[4/4.2] bg-sgi-surface">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imageUrl || "/images/chantiers/betonnage-terre-plein-toupie.jpeg"}
                 alt="SALEM GROUP INTERNATIONAL"
-                className="h-full w-full object-cover"
+                className="about-parallax-img h-[112%] -mt-[6%] w-full object-cover will-change-transform"
               />
               {/* Square notch accent top-left */}
               <div className="absolute top-0 left-0 h-16 w-28 rounded-none bg-white flex items-center justify-center shadow-sm">
@@ -113,10 +128,13 @@ export function AboutSection({
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue">
                 {t("aboutEyebrow")}
               </span>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-[42px] font-black leading-[1.12] text-sgi-navy">
-                {title}{" "}
-                <span className="text-sgi-red">{highlightYear}.</span>
-              </h2>
+              <CharReveal
+                as="h2"
+                text={title}
+                highlightText={`${highlightYear}.`}
+                highlightClassName="text-sgi-red"
+                className="mt-2 font-display text-3xl sm:text-4xl lg:text-[42px] font-black leading-[1.12] text-sgi-navy"
+              />
               <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
                 {body}
               </p>

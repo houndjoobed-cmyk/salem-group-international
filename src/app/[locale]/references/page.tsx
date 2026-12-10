@@ -5,6 +5,8 @@ import { getPublishedProjects } from "@/lib/data/public";
 import { formatFcfa, localized } from "@/lib/i18n-helpers";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowUpRight, MapPin, Building2 } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 
 export const dynamic = "force-dynamic";
 
@@ -59,57 +61,63 @@ export default async function ProjectsPage({
       {/* Project Cards */}
       <section className="py-10">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projectList.map((proj) => (
-              <Link
-                key={proj.id}
-                href={`/references/${proj.slug}`}
-                className="group flex flex-col overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
-              >
-                <div className="relative h-56 overflow-hidden bg-slate-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      proj.coverUrl ||
-                      "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg"
-                    }
-                    alt={localized(proj, "title", locale)}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute top-3 left-3 rounded-none bg-sgi-navy/85 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
-                    {proj.period}
-                  </span>
-                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-lg">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="flex-1 p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-sgi-blue uppercase tracking-wider">
-                      <Building2 className="h-3.5 w-3.5" />
-                      <span>{proj.client}</span>
+          <ScrollReveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projectList.map((proj) => (
+                <TiltCard
+                  key={proj.id}
+                  className="reveal-item border border-sgi-border bg-white sgi-card-shadow overflow-hidden"
+                >
+                  <Link
+                    href={`/references/${proj.slug}`}
+                    className="flex flex-col h-full"
+                  >
+                    <div className="relative h-56 overflow-hidden bg-slate-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          proj.coverUrl ||
+                          "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg"
+                        }
+                        alt={localized(proj, "title", locale)}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 left-3 rounded-none bg-sgi-navy/85 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                        {proj.period}
+                      </span>
+                      <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-lg">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
                     </div>
-                    <h2 className="mt-2 font-display text-lg font-black text-sgi-navy leading-snug group-hover:text-sgi-blue transition-colors">
-                      {localized(proj, "title", locale)}
-                    </h2>
-                    <p className="mt-2.5 text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                      {localized(proj, "description", locale)}
-                    </p>
-                  </div>
+                    <div className="flex-1 p-6 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 text-xs font-extrabold text-sgi-blue uppercase tracking-wider">
+                          <Building2 className="h-3.5 w-3.5" />
+                          <span>{proj.client}</span>
+                        </div>
+                        <h2 className="mt-2 font-display text-lg font-black text-sgi-navy leading-snug group-hover:text-sgi-blue transition-colors">
+                          {localized(proj, "title", locale)}
+                        </h2>
+                        <p className="mt-2.5 text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                          {localized(proj, "description", locale)}
+                        </p>
+                      </div>
 
-                  <div className="mt-5 pt-4 border-t border-sgi-border flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <MapPin className="h-3.5 w-3.5 text-sgi-red" />
-                      {proj.location}
-                    </span>
-                    <span className="font-display text-xs font-black text-sgi-navy">
-                      {formatFcfa(proj.amountFcfa, locale)} {tCommon("fcfa")}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                      <div className="mt-5 pt-4 border-t border-sgi-border flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                          <MapPin className="h-3.5 w-3.5 text-sgi-red" />
+                          {proj.location}
+                        </span>
+                        <span className="font-display text-xs font-black text-sgi-navy">
+                          {formatFcfa(proj.amountFcfa, locale)} {tCommon("fcfa")}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </TiltCard>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 

@@ -5,6 +5,8 @@ import { getPageSectionsMap, getPublishedServices } from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowUpRight, CheckCircle2, Zap } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 
 export const dynamic = "force-dynamic";
 
@@ -60,41 +62,47 @@ export default async function ServicesPage({
       {/* Services Grid */}
       <section className="py-10">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {servicesList.map((svc) => (
-              <Link
-                key={svc.id}
-                href={`/metiers/${svc.slug}`}
-                className="group flex flex-col overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1.5"
-              >
-                <div className="relative h-56 overflow-hidden bg-slate-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      svc.imageUrl ||
-                      "/images/chantiers/caniveau-coule-en-place-01.jpeg"
-                    }
-                    alt={localized(svc, "title", locale)}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-lg">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="flex-1 p-6">
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sgi-blue">
-                    {localized(svc, "category", locale)}
-                  </span>
-                  <h2 className="mt-1.5 font-display text-xl font-black text-sgi-navy group-hover:text-sgi-blue transition-colors">
-                    {localized(svc, "title", locale)}
-                  </h2>
-                  <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
-                    {localized(svc, "excerpt", locale)}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ScrollReveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {servicesList.map((svc) => (
+                <TiltCard
+                  key={svc.id}
+                  className="reveal-item border border-sgi-border bg-white sgi-card-shadow overflow-hidden"
+                >
+                  <Link
+                    href={`/metiers/${svc.slug}`}
+                    className="flex flex-col h-full"
+                  >
+                    <div className="relative h-56 overflow-hidden bg-slate-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          svc.imageUrl ||
+                          "/images/chantiers/caniveau-coule-en-place-01.jpeg"
+                        }
+                        alt={localized(svc, "title", locale)}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-none sgi-gradient-red text-white shadow-lg">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                    <div className="flex-1 p-6">
+                      <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sgi-blue">
+                        {localized(svc, "category", locale)}
+                      </span>
+                      <h2 className="mt-1.5 font-display text-xl font-black text-sgi-navy group-hover:text-sgi-blue transition-colors">
+                        {localized(svc, "title", locale)}
+                      </h2>
+                      <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
+                        {localized(svc, "excerpt", locale)}
+                      </p>
+                    </div>
+                  </Link>
+                </TiltCard>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 

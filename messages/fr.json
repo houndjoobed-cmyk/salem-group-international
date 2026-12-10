@@ -152,18 +152,13 @@
     "hoursLabel": "Horaires"
   },
   "footer": {
-    "companyCol": "Entreprise",
-    "servicesCol": "Nos métiers",
-    "hoursCol": "Horaires",
-    "contactCol": "Contact",
-    "newsletterTitle": "Restez informé de nos chantiers et actualités",
-    "newsletterPlaceholder": "Votre adresse e-mail",
-    "newsletterBtn": "S'abonner",
-    "newsletterSuccess": "Merci ! Vous êtes inscrit à notre lettre d'information.",
-    "newsletterExists": "Cette adresse est déjà inscrite.",
-    "newsletterError": "Adresse e-mail invalide.",
+    "brandSummary": "Entreprise béninoise de travaux publics basée à Abomey-Calavi depuis 2008, spécialisée en assainissement, voirie, préfabrication et extrusion béton.",
+    "quickLinksCol": "Liens Rapides",
+    "servicesCol": "Nos Métiers",
+    "contactHqCol": "Contact & Siège",
+    "capitalLabel": "Capital",
     "rights": "Tous droits réservés.",
-    "adminLink": "Espace Administration"
+    "adminLink": "Admin"
   },
   "common": {
     "loading": "Chargement...",

@@ -174,6 +174,7 @@ export default async function HomePage({
       />
 
       <FaqAttestationsPartners
+        locale={locale}
         featureImageUrl={
           equipment?.imageUrl || "/images/chantiers/levage-camion-grue.jpeg"
         }

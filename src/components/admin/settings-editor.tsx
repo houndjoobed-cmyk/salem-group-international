@@ -25,6 +25,8 @@ interface SettingsRow {
   hoursFr: string;
   hoursEn: string;
   whatsappUrl: string;
+  facebookUrl: string;
+  linkedinUrl: string;
   mapEmbedUrl: string;
 }
 
@@ -47,6 +49,8 @@ export function SettingsEditor({ settings }: { settings: SettingsRow }) {
     hoursFr: settings.hoursFr,
     hoursEn: settings.hoursEn,
     whatsappUrl: settings.whatsappUrl,
+    facebookUrl: settings.facebookUrl ?? "",
+    linkedinUrl: settings.linkedinUrl ?? "",
     mapEmbedUrl: settings.mapEmbedUrl,
   });
 
@@ -265,6 +269,33 @@ export function SettingsEditor({ settings }: { settings: SettingsRow }) {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, mapEmbedUrl: e.target.value }))
                 }
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold uppercase text-muted-foreground">
+                Page Facebook (URL)
+              </label>
+              <AdminInput
+                value={form.facebookUrl}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, facebookUrl: e.target.value }))
+                }
+                placeholder="https://facebook.com/..."
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold uppercase text-muted-foreground">
+                Page LinkedIn (URL)
+              </label>
+              <AdminInput
+                value={form.linkedinUrl}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, linkedinUrl: e.target.value }))
+                }
+                placeholder="https://linkedin.com/company/..."
               />
             </div>
           </div>

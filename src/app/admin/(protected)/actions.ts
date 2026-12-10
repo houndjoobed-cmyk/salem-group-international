@@ -439,6 +439,8 @@ const settingsSchema = z.object({
   hoursFr: z.string().default(""),
   hoursEn: z.string().default(""),
   whatsappUrl: z.string().default(""),
+  facebookUrl: z.string().default(""),
+  linkedinUrl: z.string().default(""),
   mapEmbedUrl: z.string().default(""),
 });
 
@@ -473,6 +475,8 @@ export async function updateSiteSettingsAction(
       hoursFr: parsed.hoursFr,
       hoursEn: parsed.hoursEn,
       whatsappUrl: parsed.whatsappUrl,
+      facebookUrl: parsed.facebookUrl,
+      linkedinUrl: parsed.linkedinUrl,
       mapEmbedUrl: parsed.mapEmbedUrl,
       updatedAt: new Date(),
     })

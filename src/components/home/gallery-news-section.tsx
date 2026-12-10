@@ -8,6 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { formatFcfa } from "@/lib/i18n-helpers";
+import { CharReveal } from "@/components/motion/char-reveal";
+import { TiltCard } from "@/components/motion/tilt-card";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -57,6 +59,23 @@ export function GalleryAndNewsSection({
           once: true,
         },
       });
+      const parallaxImgs = containerRef.current?.querySelectorAll(".showcase-bg-img");
+      parallaxImgs?.forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -7 },
+          {
+            yPercent: 7,
+            ease: "none",
+            scrollTrigger: {
+              trigger: img.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          }
+        );
+      });
     },
     { scope: containerRef }
   );
@@ -71,12 +90,13 @@ export function GalleryAndNewsSection({
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue">
                 {t("galleryEyebrow")}
               </span>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy">
-                {t("galleryTitle")}{" "}
-                <span className="text-sgi-red">
-                  {t("galleryTitleHighlight")}
-                </span>
-              </h2>
+              <CharReveal
+                as="h2"
+                text={t("galleryTitle")}
+                highlightText={t("galleryTitleHighlight")}
+                highlightClassName="text-sgi-red"
+                className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy"
+              />
             </div>
 
             <div className="showcase-list space-y-6">
@@ -92,7 +112,7 @@ export function GalleryAndNewsSection({
                       "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg"
                     }
                     alt={proj.title}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="showcase-bg-img absolute inset-0 h-[116%] -top-[8%] w-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-sgi-navy/50 via-sgi-navy/25 to-sgi-navy/70" />
 
@@ -152,10 +172,13 @@ export function GalleryAndNewsSection({
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue">
                 {t("newsEyebrow")}
               </span>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy">
-                {t("newsTitle")}{" "}
-                <span className="text-sgi-red">{t("newsTitleHighlight")}</span>
-              </h2>
+              <CharReveal
+                as="h2"
+                text={t("newsTitle")}
+                highlightText={t("newsTitleHighlight")}
+                highlightClassName="text-sgi-red"
+                className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy"
+              />
             </div>
 
             <Link
@@ -171,48 +194,52 @@ export function GalleryAndNewsSection({
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {posts.slice(0, 4).map((post) => (
-              <Link
+              <TiltCard
                 key={post.id}
-                href={`/actualites/${post.slug}`}
-                className="group grid grid-cols-1 sm:grid-cols-12 overflow-hidden rounded-none border border-sgi-border bg-white sgi-card-shadow transition-transform hover:-translate-y-1"
+                className="border border-sgi-border bg-white sgi-card-shadow overflow-hidden"
               >
-                <div className="sm:col-span-5 h-48 sm:h-full overflow-hidden bg-slate-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      post.coverUrl ||
-                      "/images/chantiers/pose-bordures-voirie-01.jpeg"
-                    }
-                    alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="sm:col-span-7 p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 text-[11px] font-bold text-sgi-red uppercase tracking-wider">
-                      <CalendarDays className="h-3.5 w-3.5" />
-                      <span>
-                        {new Date(post.publishedAt).toLocaleDateString(
-                          locale === "en" ? "en-US" : "fr-FR",
-                          { year: "numeric", month: "short", day: "numeric" }
-                        )}
-                      </span>
-                      <span className="text-muted-foreground">• SGI</span>
+                <Link
+                  href={`/actualites/${post.slug}`}
+                  className="grid grid-cols-1 sm:grid-cols-12 h-full"
+                >
+                  <div className="sm:col-span-5 h-48 sm:h-full overflow-hidden bg-slate-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        post.coverUrl ||
+                        "/images/chantiers/pose-bordures-voirie-01.jpeg"
+                      }
+                      alt={post.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="sm:col-span-7 p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-[11px] font-bold text-sgi-red uppercase tracking-wider">
+                        <CalendarDays className="h-3.5 w-3.5" />
+                        <span>
+                          {new Date(post.publishedAt).toLocaleDateString(
+                            locale === "en" ? "en-US" : "fr-FR",
+                            { year: "numeric", month: "short", day: "numeric" }
+                          )}
+                        </span>
+                        <span className="text-muted-foreground">• SGI</span>
+                      </div>
+                      <h3 className="mt-2.5 font-display text-base sm:text-lg font-extrabold text-sgi-navy leading-snug group-hover:text-sgi-blue transition-colors line-clamp-3">
+                        {post.title}
+                      </h3>
                     </div>
-                    <h3 className="mt-2.5 font-display text-base sm:text-lg font-extrabold text-sgi-navy leading-snug group-hover:text-sgi-blue transition-colors line-clamp-3">
-                      {post.title}
-                    </h3>
+                    <div className="mt-5 flex items-center justify-between">
+                      <span className="text-xs font-bold text-sgi-blue">
+                        {t("newsReadMore")}
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-none border border-sgi-border text-sgi-navy group-hover:bg-sgi-red group-hover:text-white group-hover:border-sgi-red transition-colors">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-5 flex items-center justify-between">
-                    <span className="text-xs font-bold text-sgi-blue">
-                      {t("newsReadMore")}
-                    </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-none border border-sgi-border text-sgi-navy group-hover:bg-sgi-red group-hover:text-white group-hover:border-sgi-red transition-colors">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
+                </Link>
+              </TiltCard>
             ))}
           </div>
         </div>

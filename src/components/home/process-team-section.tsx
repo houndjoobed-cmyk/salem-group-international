@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, X } from "lucide-react";
+import { CharReveal } from "@/components/motion/char-reveal";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -75,10 +76,13 @@ export function ProcessAndTeamSection({
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue">
               {t("processEyebrow")}
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy leading-tight">
-              {t("processTitle")}{" "}
-              <span className="text-sgi-red">{t("processTitleHighlight")}</span>
-            </h2>
+            <CharReveal
+              as="h2"
+              text={t("processTitle")}
+              highlightText={t("processTitleHighlight")}
+              highlightClassName="text-sgi-red"
+              className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy leading-tight"
+            />
           </div>
 
           <div className="steps-grid mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">

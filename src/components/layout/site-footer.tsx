@@ -1,26 +1,59 @@
 "use client";
 
-import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import NextLink from "next/link";
-import { subscribeNewsletter } from "@/app/actions/public";
-import { MapPin, Phone, Mail, ShieldCheck } from "lucide-react";
+import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+
+function FacebookIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
 
 interface SiteFooterProps {
   settings: {
     companyName: string;
-    sloganFr: string;
-    sloganEn: string;
     phones: string[];
     emails: string[];
     addressFr: string;
     addressEn: string;
-    postalBox: string;
     rccm: string;
     ifu: string;
-    hoursFr: string;
-    hoursEn: string;
+    capital: string;
+    whatsappUrl: string;
+    facebookUrl?: string;
+    linkedinUrl?: string;
   };
   services: Array<{
     slug: string;
@@ -33,112 +66,147 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
   const locale = useLocale();
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-  const [isError, setIsError] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
 
   const address = locale === "en" ? settings.addressEn : settings.addressFr;
-  const hours = locale === "en" ? settings.hoursEn : settings.hoursFr;
-  const slogan = locale === "en" ? settings.sloganEn : settings.sloganFr;
+  const whatsappHref = settings.whatsappUrl || "https://wa.me/22995719562";
+  const facebookHref = settings.facebookUrl?.trim();
+  const linkedinHref = settings.linkedinUrl?.trim();
 
-  async function handleNewsletterSubmit(formData: FormData) {
-    setSubmitting(true);
-    setStatusMessage(null);
-    setIsError(false);
-    try {
-      const res = await subscribeNewsletter(formData);
-      if (!res.ok) {
-        setIsError(true);
-        setStatusMessage(t("newsletterError"));
-      } else if (res.status === "exists") {
-        setStatusMessage(t("newsletterExists"));
-      } else {
-        setStatusMessage(t("newsletterSuccess"));
-      }
-    } catch {
-      setIsError(true);
-      setStatusMessage(t("newsletterError"));
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  const quickLinks = [
+    { href: "/a-propos", label: tNav("about") },
+    { href: "/metiers", label: tNav("services") },
+    { href: "/metiers/extrusion-beton", label: locale === "en" ? "Concrete Extrusion" : "Extrusion béton" },
+    { href: "/references", label: tNav("projects") },
+    { href: "/galerie", label: tNav("gallery") },
+    { href: "/actualites", label: tNav("news") },
+    { href: "/contact", label: tNav("contact") },
+  ] as const;
 
   return (
-    <footer className="mt-16 bg-sgi-navy text-white rounded-none overflow-hidden">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        {/* Top Columns matching template */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-white/10">
-          {/* Brand */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-none bg-white p-1 shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/logo-sgi.jpeg"
-                  alt={settings.companyName}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div>
-                <div className="font-display text-base font-black tracking-tight">
-                  SALEM GROUP INTERNATIONAL
-                </div>
-                <div className="text-[11px] font-semibold tracking-[0.2em] text-sgi-blue-bright uppercase">
-                  {slogan}
-                </div>
-              </div>
-            </div>
-            <p className="text-sm text-white/70 leading-relaxed max-w-sm">
-              {address} — {settings.postalBox}
+    <footer className="relative mt-16 border-t-4 border-sgi-red bg-[#0C2661] text-white overflow-hidden rounded-none">
+      {/* Subtle chantier photo background */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/chantiers/equipe-betonnage-voirie-toupie.jpeg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.12]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C2661]/90 via-[#0C2661]/85 to-[#071A3D]/95"
+      />
+
+      {/* Huge subtle watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-12 flex justify-center overflow-hidden"
+      >
+        <span className="font-display text-[88px] sm:text-[150px] lg:text-[210px] font-black uppercase tracking-tight text-white/[0.045] whitespace-nowrap leading-none">
+          SALEM GROUP
+        </span>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+        {/* 4 Clean Columns matching reference screenshot */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-white/15">
+          {/* Col 1: Logo on white box + short summary + social icons */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link
+              href="/"
+              className="inline-block bg-white p-3 w-36 rounded-none shadow-md"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-sgi.jpeg"
+                alt={settings.companyName}
+                className="h-14 w-full object-contain"
+              />
+            </Link>
+
+            <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-xs">
+              {t("brandSummary")}
             </p>
-            <div className="flex items-center gap-2 text-xs text-white/60">
-              <ShieldCheck className="h-4 w-4 text-sgi-red shrink-0" />
-              <span>
-                RCCM : {settings.rccm} • IFU : {settings.ifu}
-              </span>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-9 w-9 items-center justify-center rounded-none border border-white/25 bg-white/5 text-white hover:bg-sgi-red hover:border-sgi-red transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+
+              {facebookHref ? (
+                <a
+                  href={facebookHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="flex h-9 w-9 items-center justify-center rounded-none border border-white/25 bg-white/5 text-white hover:bg-sgi-red hover:border-sgi-red transition-colors"
+                >
+                  <FacebookIcon />
+                </a>
+              ) : (
+                <Link
+                  href="/contact"
+                  aria-label="Facebook"
+                  className="flex h-9 w-9 items-center justify-center rounded-none border border-white/25 bg-white/5 text-white hover:bg-sgi-red hover:border-sgi-red transition-colors"
+                >
+                  <FacebookIcon />
+                </Link>
+              )}
+
+              {linkedinHref ? (
+                <a
+                  href={linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="flex h-9 w-9 items-center justify-center rounded-none border border-white/25 bg-white/5 text-white hover:bg-sgi-red hover:border-sgi-red transition-colors"
+                >
+                  <LinkedinIcon />
+                </a>
+              ) : (
+                <Link
+                  href="/contact"
+                  aria-label="LinkedIn"
+                  className="flex h-9 w-9 items-center justify-center rounded-none border border-white/25 bg-white/5 text-white hover:bg-sgi-red hover:border-sgi-red transition-colors"
+                >
+                  <LinkedinIcon />
+                </Link>
+              )}
             </div>
           </div>
 
-          {/* Company Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-display text-sm font-bold text-white uppercase tracking-wider">
-              {t("companyCol")}
+          {/* Col 2: Quick Links */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="font-display text-sm font-bold text-white">
+              {t("quickLinksCol")}
             </h3>
-            <ul className="space-y-2 text-sm text-white/70">
-              <li>
-                <Link href="/a-propos" className="hover:text-white transition-colors">
-                  {tNav("about")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/references" className="hover:text-white transition-colors">
-                  {tNav("projects")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/galerie" className="hover:text-white transition-colors">
-                  {tNav("gallery")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/actualites" className="hover:text-white transition-colors">
-                  {tNav("news")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  {tNav("contact")}
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-white/80">
+              {quickLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Services Links */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-display text-sm font-bold text-white uppercase tracking-wider">
+          {/* Col 3: Services */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-display text-sm font-bold text-white">
               {t("servicesCol")}
             </h3>
-            <ul className="space-y-2 text-sm text-white/70">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-white/80">
               {services.slice(0, 6).map((svc) => (
                 <li key={svc.slug}>
                   <Link
@@ -152,20 +220,20 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
             </ul>
           </div>
 
-          {/* Contact & Hours */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-display text-sm font-bold text-white uppercase tracking-wider">
-              {t("contactCol")}
+          {/* Col 4: Contact & HQ with SGI Red icons */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-display text-sm font-bold text-white">
+              {t("contactHqCol")}
             </h3>
-            <div className="space-y-2.5 text-sm text-white/75">
+            <div className="space-y-3 text-xs sm:text-sm text-white/85">
               <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-sgi-red shrink-0 mt-0.5" />
-                <span>Godomey Sèdégbé, Abomey-Calavi, Bénin</span>
+                <MapPin className="h-4 w-4 text-sgi-red-bright shrink-0 mt-0.5" />
+                <span className="leading-relaxed">{address}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 text-sgi-blue-bright shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  {settings.phones.map((phone) => (
+                <Phone className="h-4 w-4 text-sgi-red-bright shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  {settings.phones.slice(0, 3).map((phone) => (
                     <a
                       key={phone}
                       href={`tel:${phone.replace(/[^+\d]/g, "")}`}
@@ -177,8 +245,8 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Mail className="h-4 w-4 text-sgi-blue-bright shrink-0 mt-0.5" />
-                <div className="space-y-0.5 break-all">
+                <Mail className="h-4 w-4 text-sgi-red-bright shrink-0 mt-0.5" />
+                <div className="space-y-1 break-all">
                   {settings.emails.slice(0, 2).map((email) => (
                     <a
                       key={email}
@@ -190,59 +258,31 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
                   ))}
                 </div>
               </div>
-              <p className="text-xs text-white/60 pt-1">{hours}</p>
             </div>
           </div>
         </div>
 
-        {/* Newsletter Bar matching template */}
-        <div className="py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border-b border-white/10">
-          <h4 className="font-display text-lg sm:text-xl font-extrabold max-w-md leading-snug">
-            {t("newsletterTitle")}
-          </h4>
-          <div className="w-full lg:w-auto lg:min-w-[440px]">
-            <form
-              action={handleNewsletterSubmit}
-              className="flex flex-col sm:flex-row gap-2.5"
-            >
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder={t("newsletterPlaceholder")}
-                className="flex-1 rounded-none bg-white px-5 py-3 text-sm text-sgi-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sgi-blue-bright"
-              />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="rounded-none sgi-gradient-red px-7 py-3 text-sm font-bold text-white sgi-glow-red hover:opacity-95 transition-opacity disabled:opacity-60 cursor-pointer"
-              >
-                {t("newsletterBtn")}
-              </button>
-            </form>
-            {statusMessage && (
-              <p
-                className={`mt-2 text-xs font-medium ${
-                  isError ? "text-red-300" : "text-emerald-300"
-                }`}
-              >
-                {statusMessage}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Bottom Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        {/* Bottom Legal Bar */}
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/75">
           <p>
             © {new Date().getFullYear()} {settings.companyName}. {t("rights")}
           </p>
-          <NextLink
-            href="/admin"
-            className="hover:text-white transition-colors underline underline-offset-4"
-          >
-            {t("adminLink")}
-          </NextLink>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>
+              {t("capitalLabel")} {settings.capital}
+            </span>
+            <span>•</span>
+            <span>RCCM {settings.rccm}</span>
+            <span>•</span>
+            <span>IFU {settings.ifu}</span>
+            <span>•</span>
+            <NextLink
+              href="/admin"
+              className="text-white/60 hover:text-white transition-colors underline underline-offset-4"
+            >
+              {t("adminLink")}
+            </NextLink>
+          </div>
         </div>
       </div>
     </footer>

@@ -4,14 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Link } from "@/i18n/navigation";
-import {
-  ArrowUpRight,
-  Gauge,
-  Award,
-  ShieldCheck,
-  HardHat,
-} from "lucide-react";
+import { ArrowUpRight, Gauge, Award, ShieldCheck, HardHat } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TypewriterText } from "@/components/motion/typewriter-text";
+import { TiltCard } from "@/components/motion/tilt-card";
 
 gsap.registerPlugin(useGSAP);
 
@@ -120,7 +116,7 @@ export function HeroSection({
               alt={`${title} - ${idx + 1}`}
               className={cn(
                 "absolute inset-y-0 right-0 h-full w-full lg:w-[72%] object-cover object-center transition-opacity duration-700 ease-in-out",
-                idx === activeIndex ? "opacity-100" : "opacity-0"
+                idx === activeIndex ? "opacity-100 animate-sgi-ken-burns" : "opacity-0"
               )}
             />
           ))}
@@ -151,7 +147,7 @@ export function HeroSection({
             </div>
 
             <h1 className="hero-stagger font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.1] tracking-tight text-white">
-              {title}
+              <TypewriterText text={title} speedMs={28} />
             </h1>
 
             <p className="hero-stagger mt-4 max-w-lg text-sm sm:text-base text-white/85 leading-relaxed">
@@ -206,9 +202,9 @@ export function HeroSection({
               const cardTitle = locale === "en" ? item.titleEn : item.titleFr;
               const cardText = locale === "en" ? item.textEn : item.textFr;
               return (
-                <div
+                <TiltCard
                   key={idx}
-                  className="hero-card group relative flex flex-col justify-between rounded-none border border-sgi-border bg-white p-6 sgi-card-shadow transition-transform duration-300 hover:-translate-y-1"
+                  className="hero-card border border-sgi-border bg-white p-6 sgi-card-shadow flex flex-col justify-between"
                 >
                   <div>
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-none bg-sgi-blue/8 text-sgi-blue group-hover:bg-sgi-red/10 group-hover:text-sgi-red transition-colors">
@@ -230,7 +226,7 @@ export function HeroSection({
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>
-                </div>
+                </TiltCard>
               );
             })}
           </div>

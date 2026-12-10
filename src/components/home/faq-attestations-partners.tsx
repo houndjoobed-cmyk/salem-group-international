@@ -15,6 +15,9 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CharReveal } from "@/components/motion/char-reveal";
+import { AnimatedCounter } from "@/components/motion/animated-counter";
+import { TiltCard } from "@/components/motion/tilt-card";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -46,12 +49,14 @@ interface PartnerItem {
 }
 
 export function FaqAttestationsPartners({
+  locale = "fr",
   faqs,
   testimonials,
   stats,
   partners,
   featureImageUrl,
 }: {
+  locale?: string;
   faqs: FaqItem[];
   testimonials: TestimonialItem[];
   stats: StatItem[];
@@ -111,9 +116,11 @@ export function FaqAttestationsPartners({
                 <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-sgi-blue-bright">
                   {t("faqEyebrow")}
                 </span>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-black leading-tight">
-                  {t("faqTitle")}
-                </h2>
+                <CharReveal
+                  as="h2"
+                  text={t("faqTitle")}
+                  className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-black leading-tight"
+                />
               </div>
 
               <div className="divide-y divide-white/12">
@@ -157,14 +164,16 @@ export function FaqAttestationsPartners({
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-sgi-blue">
               {t("testimonialsEyebrow")}
             </span>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy">
-              {t("testimonialsTitle")}
-            </h2>
+            <CharReveal
+              as="h2"
+              text={t("testimonialsTitle")}
+              className="mt-2 font-display text-3xl sm:text-4xl font-black text-sgi-navy"
+            />
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {testimonials.map((item) => (
-              <div
+              <TiltCard
                 key={item.id}
                 className="flex flex-col justify-between rounded-none border border-sgi-border bg-white p-7 sgi-card-shadow"
               >
@@ -189,7 +198,7 @@ export function FaqAttestationsPartners({
                     {item.organization}
                   </div>
                 </div>
-              </div>
+              </TiltCard>
             ))}
           </div>
 
@@ -224,12 +233,11 @@ export function FaqAttestationsPartners({
                 className="stat-box rounded-none border border-sgi-border bg-white p-5 text-center sgi-card-shadow"
               >
                 <div className="font-display text-2xl sm:text-3xl font-black text-sgi-blue">
-                  {st.value}
-                  {st.suffix && (
-                    <span className="text-sgi-red ml-0.5 text-lg sm:text-xl">
-                      {st.suffix}
-                    </span>
-                  )}
+                  <AnimatedCounter
+                    value={st.value}
+                    suffix={st.suffix}
+                    locale={locale}
+                  />
                 </div>
                 <div className="mt-1.5 text-[11px] font-semibold text-muted-foreground leading-snug">
                   {st.label}
