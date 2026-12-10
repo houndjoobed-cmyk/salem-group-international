@@ -72,7 +72,14 @@ export async function POST(request: NextRequest) {
   const data = parsed.data;
 
   if (data.type === "pageview") {
-    if (data.path.startsWith("/admin") || data.path.startsWith("/api")) {
+    const portalSlug = (
+      process.env.ADMIN_PORTAL_SLUG || "sgi-portail-8x4k9m"
+    ).replace(/^\/+|\/+$/g, "");
+    if (
+      data.path.startsWith("/admin") ||
+      data.path.startsWith("/api") ||
+      data.path.startsWith(`/${portalSlug}`)
+    ) {
       return NextResponse.json({ ok: true, ignored: true });
     }
 

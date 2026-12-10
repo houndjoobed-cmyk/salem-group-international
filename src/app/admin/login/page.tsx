@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
                 name="email"
                 type="email"
                 required
-                placeholder="salemgrpupinternational@gmail.com"
+                placeholder="admin@salemgroup.bj"
               />
             </div>
 

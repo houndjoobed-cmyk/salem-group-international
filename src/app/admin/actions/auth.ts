@@ -33,11 +33,13 @@ export async function loginAction(formData: FormData) {
 
   const user = users[0];
   if (!user) {
+    await new Promise((r) => setTimeout(r, 500));
     return { error: "Email ou mot de passe incorrect." };
   }
 
   const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
   if (!valid) {
+    await new Promise((r) => setTimeout(r, 500));
     return { error: "Email ou mot de passe incorrect." };
   }
 
@@ -57,5 +59,5 @@ export async function loginAction(formData: FormData) {
 export async function logoutAction() {
   const cookieStore = await cookies();
   cookieStore.delete(SESSION_COOKIE_NAME);
-  redirect("/admin/login");
+  redirect("/fr");
 }

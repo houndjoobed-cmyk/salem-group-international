@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { eq, count } from "drizzle-orm";
 import { db } from "@/db";
 import { contactMessages } from "@/db/schema";
@@ -14,7 +14,7 @@ export default async function ProtectedAdminLayout({
 }) {
   const session = await getAdminSession();
   if (!session) {
-    redirect("/admin/login");
+    notFound();
   }
 
   const unreadRows = await db

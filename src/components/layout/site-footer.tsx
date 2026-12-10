@@ -2,7 +2,6 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import NextLink from "next/link";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 
 function FacebookIcon() {
@@ -275,13 +274,6 @@ export function SiteFooter({ settings, services }: SiteFooterProps) {
             <span>RCCM {settings.rccm}</span>
             <span>•</span>
             <span>IFU {settings.ifu}</span>
-            <span>•</span>
-            <NextLink
-              href="/admin"
-              className="text-white/60 hover:text-white transition-colors underline underline-offset-4"
-            >
-              {t("adminLink")}
-            </NextLink>
           </div>
         </div>
       </div>
