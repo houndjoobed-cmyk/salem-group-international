@@ -24,6 +24,7 @@ import {
   Mail,
   Send,
   Settings,
+  Globe,
   LogOut,
   Sun,
   Moon,
@@ -49,6 +50,7 @@ const NAV_LINKS = [
   { href: "/admin/process", label: "Méthode (4 étapes)", icon: ListChecks },
   { href: "/admin/messages", label: "Messages reçus", icon: Mail },
   { href: "/admin/newsletter", label: "Newsletter", icon: Send },
+  { href: "/admin/seo", label: "SEO & GEO (IA)", icon: Globe },
   { href: "/admin/settings", label: "Réglages & Sécurité", icon: Settings },
 ];
 

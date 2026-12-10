@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getPostBySlug } from "@/lib/data/public";
+import { getPostBySlug, getSeoSettings } from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowLeft, CalendarDays } from "lucide-react";
 
@@ -17,10 +23,16 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: "Actualité | SGI" };
-  return {
-    title: `${localized(post, "title", locale)} | SALEM GROUP INTERNATIONAL`,
+  return buildPageMetadata({
+    locale,
+    path: `/actualites/${slug}`,
+    title: localized(post, "title", locale),
     description: localized(post, "excerpt", locale),
-  };
+    badge: locale === "en" ? "NEWS" : "ACTUALITÉ",
+    imageUrl: post.coverUrl || "/images/chantiers/pose-bordures-voirie-01.jpeg",
+    type: "article",
+    publishedTime: post.publishedAt,
+  });
 }
 
 export default async function NewsDetailPage({
@@ -29,8 +41,9 @@ export default async function NewsDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const post = await getPostBySlug(slug);
+  const [post, seo] = await Promise.all([getPostBySlug(slug), getSeoSettings()]);
   if (!post) notFound();
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   const t = await getTranslations("newsPage");
   const tNav = await getTranslations("nav");
@@ -40,6 +53,16 @@ export default async function NewsDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildArticleSchema(baseUrl, post, locale),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("news"), path: `/${locale}/actualites` },
+            { name: title, path: `/${locale}/actualites/${slug}` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={t("badge")}
         title={title}

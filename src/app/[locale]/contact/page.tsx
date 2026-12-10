@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getPublishedServices, getSiteSettings } from "@/lib/data/public";
+import {
+  getPublishedServices,
+  getSeoSettings,
+  getSiteSettings,
+} from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbSchema,
+  buildTypedWebPageSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ContactForm } from "@/components/contact/contact-form";
 import { MapPin, Phone, Mail, Clock, ShieldCheck, Mailbox } from "lucide-react";
@@ -15,12 +25,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title:
-      locale === "en"
-        ? "Contact & Quote | SALEM GROUP INTERNATIONAL"
-        : "Contact & Devis | SALEM GROUP INTERNATIONAL",
-  };
+  const isEn = locale === "en";
+  return buildPageMetadata({
+    locale,
+    path: "/contact",
+    title: isEn
+      ? "Contact & Engineering Quote Request"
+      : "Contact & Demande de Devis BTP",
+    description: isEn
+      ? "Request a technical quote or subcontracting partnership with SALEM GROUP INTERNATIONAL in Abomey-Calavi, Benin, WAEMU or international tenders."
+      : "Contactez SALEM GROUP INTERNATIONAL à Abomey-Calavi (Bénin) pour un devis voirie, assainissement, préfabrication ou sous-traitance d'appels d'offres.",
+    badge: isEn ? "CONTACT" : "CONTACT & DEVIS",
+    imageUrl: "/images/chantiers/equipe-prefabrication-hangar.jpeg",
+  });
 }
 
 export default async function ContactPage({
@@ -32,10 +49,12 @@ export default async function ContactPage({
   const t = await getTranslations("contactPage");
   const tNav = await getTranslations("nav");
 
-  const [settings, serviceRows] = await Promise.all([
+  const [settings, serviceRows, seo] = await Promise.all([
     getSiteSettings(),
     getPublishedServices(),
+    getSeoSettings(),
   ]);
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   const address = settings
     ? locale === "en"
@@ -53,6 +72,22 @@ export default async function ContactPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildTypedWebPageSchema({
+            type: "ContactPage",
+            name: t("title"),
+            description: t("subtitle"),
+            url: `${baseUrl}/${locale}/contact`,
+            locale,
+            baseUrl,
+          }),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("contact"), path: `/${locale}/contact` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={t("badge")}
         title={t("title")}

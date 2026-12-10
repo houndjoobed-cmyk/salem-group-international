@@ -16,9 +16,15 @@ const poppins = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "SALEM GROUP INTERNATIONAL | Voirie, Assainissement & Extrusion Béton",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://sgi.bj"
+  ),
+  title: {
+    default: "SALEM GROUP INTERNATIONAL | Voirie, Assainissement & Extrusion Béton",
+    template: "%s | SALEM GROUP INTERNATIONAL",
+  },
   description:
-    "Entreprise générale de construction béninoise basée à Abomey-Calavi depuis 2008. Assainissement, voirie, préfabrication et extrusion béton continue.",
+    "Entreprise générale de BTP et génie civil basée à Abomey-Calavi (Bénin) depuis 2008. Assainissement, voirie, préfabrication et extrusion béton continue.",
 };
 
 export default function RootLayout({

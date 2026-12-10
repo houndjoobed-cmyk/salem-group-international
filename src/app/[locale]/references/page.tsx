@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getPublishedProjects } from "@/lib/data/public";
+import { getPublishedProjects, getSeoSettings } from "@/lib/data/public";
 import { formatFcfa, localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbSchema,
+  buildTypedWebPageSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowUpRight, MapPin, Building2 } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
@@ -16,12 +22,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title:
-      locale === "en"
-        ? "Track Record & Contracts | SALEM GROUP INTERNATIONAL"
-        : "Références & Marchés | SALEM GROUP INTERNATIONAL",
-  };
+  const isEn = locale === "en";
+  return buildPageMetadata({
+    locale,
+    path: "/references",
+    title: isEn
+      ? "Track Record, Public Works Contracts & Major Clients"
+      : "Références & Marchés BTP Exécutés",
+    description: isEn
+      ? "Executed contracts with RCC Nigeria, PORTEO-BTP, EBOMAF, OFMAS, SBI, SIPI-Benin and ADEOTI SA under World Bank, BOAD, IsDB and EU funding."
+      : "Marchés exécutés pour RCC Nigeria, PORTEO-BTP, EBOMAF, OFMAS, SBI, SIPI-Bénin et ADÉOTI SA sur financements Banque Mondiale, BOAD, BID et UE.",
+    badge: isEn ? "TRACK RECORD" : "RÉFÉRENCES",
+    imageUrl: "/images/chantiers/bassin-retention-eau-panoramique.jpeg",
+  });
 }
 
 const CLIENT_CUMULATIVE = [
@@ -45,10 +58,30 @@ export default async function ProjectsPage({
   const tNav = await getTranslations("nav");
   const tCommon = await getTranslations("common");
 
-  const projectList = await getPublishedProjects();
+  const [projectList, seo] = await Promise.all([
+    getPublishedProjects(),
+    getSeoSettings(),
+  ]);
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildTypedWebPageSchema({
+            type: "CollectionPage",
+            name: t("title"),
+            description: t("subtitle"),
+            url: `${baseUrl}/${locale}/references`,
+            locale,
+            baseUrl,
+          }),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("projects"), path: `/${locale}/references` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={t("badge")}
         title={t("title")}

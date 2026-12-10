@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getGalleryItems } from "@/lib/data/public";
+import { getGalleryItems, getSeoSettings } from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbSchema,
+  buildGallerySchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 
@@ -13,12 +19,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title:
-      locale === "en"
-        ? "Gallery | SALEM GROUP INTERNATIONAL"
-        : "Galerie des chantiers | SALEM GROUP INTERNATIONAL",
-  };
+  const isEn = locale === "en";
+  return buildPageMetadata({
+    locale,
+    path: "/galerie",
+    title: isEn
+      ? "Construction & Precast Photo Gallery"
+      : "Galerie Photo des Chantiers & Usine",
+    description: isEn
+      ? "Photos of SGI road paving, stormwater collectors, precast concrete production, and slipform curb extrusion sites across Benin."
+      : "Photos de nos chantiers de voirie, pavage, collecteurs d'assainissement, préfabrication et extrusion béton au Bénin.",
+    badge: isEn ? "GALLERY" : "GALERIE",
+    imageUrl: "/images/chantiers/pavage-finition-paves-11cm.jpeg",
+  });
 }
 
 export default async function GalleryPage({
@@ -30,10 +43,20 @@ export default async function GalleryPage({
   const t = await getTranslations("galleryPage");
   const tNav = await getTranslations("nav");
 
-  const items = await getGalleryItems();
+  const [items, seo] = await Promise.all([getGalleryItems(), getSeoSettings()]);
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildGallerySchema(baseUrl, items, locale),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("gallery"), path: `/${locale}/galerie` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={t("badge")}
         title={t("title")}

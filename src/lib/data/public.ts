@@ -15,7 +15,9 @@ import {
   posts,
   timelineEvents,
   processSteps,
+  seoSettings,
 } from "@/db/schema";
+import { DEFAULT_SEO_SETTINGS, type SeoSettingsData } from "@/lib/seo/defaults";
 
 export async function getSiteSettings() {
   const rows = await db.select().from(siteSettings).limit(1);
@@ -135,4 +137,16 @@ export async function getProcessSteps() {
     .select()
     .from(processSteps)
     .orderBy(asc(processSteps.sortOrder), asc(processSteps.id));
+}
+
+export async function getSeoSettings(): Promise<SeoSettingsData> {
+  try {
+    const rows = await db.select().from(seoSettings).limit(1);
+    if (rows[0]) {
+      return rows[0];
+    }
+  } catch {
+    // Fallback cleanly if table hasn't been migrated yet or DB is offline
+  }
+  return DEFAULT_SEO_SETTINGS;
 }

@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import {
   getPageSectionsMap,
+  getSeoSettings,
   getSiteSettings,
   getStats,
   getTeamMembers,
   getTimelineEvents,
 } from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildAboutPageSchema,
+  buildBreadcrumbSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ShieldCheck, Leaf, Clock, Award, Truck, Users } from "lucide-react";
 import { AnimatedCounter } from "@/components/motion/animated-counter";
@@ -22,12 +29,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title:
-      locale === "en"
-        ? "About Us | SALEM GROUP INTERNATIONAL"
-        : "À propos | SALEM GROUP INTERNATIONAL",
-  };
+  const isEn = locale === "en";
+  return buildPageMetadata({
+    locale,
+    path: "/a-propos",
+    title: isEn
+      ? "About SGI — Civil Engineering Since 2008"
+      : "À propos de SGI — Génie Civil & BTP depuis 2008",
+    description: isEn
+      ? "Discover SALEM GROUP INTERNATIONAL (SGI), Beninese public works contractor founded in 2008 in Abomey-Calavi: QHSE policy, equipment fleet, and leadership team."
+      : "Découvrez SALEM GROUP INTERNATIONAL (SGI), entreprise générale de BTP fondée en 2008 à Abomey-Calavi : politique QHSE, parc matériel, usine de préfabrication et équipe dirigeante.",
+    badge: isEn ? "ABOUT SGI" : "À PROPOS",
+    imageUrl: "/images/chantiers/betonnage-terre-plein-toupie.jpeg",
+  });
 }
 
 export default async function AboutPage({
@@ -39,13 +53,15 @@ export default async function AboutPage({
   const t = await getTranslations("aboutPage");
   const tNav = await getTranslations("nav");
 
-  const [settings, sectionsMap, timeline, stats, team] = await Promise.all([
+  const [settings, sectionsMap, timeline, stats, team, seo] = await Promise.all([
     getSiteSettings(),
     getPageSectionsMap(),
     getTimelineEvents(),
     getStats(),
     getTeamMembers(),
+    getSeoSettings(),
   ]);
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   const about = sectionsMap.about;
   const equipment = sectionsMap.equipment;
@@ -99,6 +115,15 @@ export default async function AboutPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildAboutPageSchema(baseUrl, team, locale),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("about"), path: `/${locale}/a-propos` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={t("badge")}
         title={t("title")}

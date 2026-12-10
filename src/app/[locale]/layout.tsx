@@ -1,8 +1,19 @@
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
-import { getPublishedServices, getSiteSettings } from "@/lib/data/public";
+import {
+  getPublishedServices,
+  getSeoSettings,
+  getSiteSettings,
+} from "@/lib/data/public";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { SiteLoader } from "@/components/shared/site-loader";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -10,6 +21,15 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import { AnalyticsTracker } from "@/components/shared/analytics-tracker";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata({ locale });
+}
 
 export default async function LocaleLayout({
   children,
@@ -23,10 +43,11 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const [messages, settings, services] = await Promise.all([
+  const [messages, settings, services, seo] = await Promise.all([
     getMessages(),
     getSiteSettings(),
     getPublishedServices(),
+    getSeoSettings(),
   ]);
 
   const fallbackSettings = settings ?? {
@@ -48,8 +69,17 @@ export default async function LocaleLayout({
     linkedinUrl: "",
   };
 
+  const organizationSchema = buildOrganizationSchema({
+    settings: fallbackSettings,
+    seo,
+    services,
+    locale,
+  });
+  const webSiteSchema = buildWebSiteSchema({ seo });
+
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
+      <JsonLd data={[organizationSchema, webSiteSchema]} />
       <LenisProvider>
         <ScrollProgress />
         <AnalyticsTracker />

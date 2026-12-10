@@ -234,3 +234,32 @@ export const pageViews = pgTable(
     index("page_views_path_idx").on(table.path),
   ]
 );
+
+export const seoSettings = pgTable("seo_settings", {
+  id: serial("id").primaryKey(),
+  siteUrl: text("site_url").default("https://sgi.bj").notNull(),
+  defaultTitleFr: text("default_title_fr").notNull(),
+  defaultTitleEn: text("default_title_en").notNull(),
+  defaultDescriptionFr: text("default_description_fr").notNull(),
+  defaultDescriptionEn: text("default_description_en").notNull(),
+  keywordsFr: text("keywords_fr").default("").notNull(),
+  keywordsEn: text("keywords_en").default("").notNull(),
+  ogTaglineFr: text("og_tagline_fr")
+    .default("Voirie • Assainissement • Extrusion Béton")
+    .notNull(),
+  ogTaglineEn: text("og_tagline_en")
+    .default("Roads • Drainage • Concrete Extrusion")
+    .notNull(),
+  googleVerification: text("google_verification").default("").notNull(),
+  bingVerification: text("bing_verification").default("").notNull(),
+  yandexVerification: text("yandex_verification").default("").notNull(),
+  geoLatitude: text("geo_latitude").default("6.4186").notNull(),
+  geoLongitude: text("geo_longitude").default("2.3422").notNull(),
+  geoRegion: text("geo_region").default("BJ-AQ").notNull(),
+  geoPlacename: text("geo_placename").default("Abomey-Calavi, Bénin").notNull(),
+  serviceAreas: jsonb("service_areas").$type<string[]>().notNull(),
+  aiSummaryFr: text("ai_summary_fr").default("").notNull(),
+  aiSummaryEn: text("ai_summary_en").default("").notNull(),
+  allowAiCrawlers: boolean("allow_ai_crawlers").default(true).notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});

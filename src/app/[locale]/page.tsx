@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   getFaqs,
   getPageSectionsMap,
@@ -12,6 +13,9 @@ import {
   getTestimonials,
 } from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildFaqSchema, buildHowToSchema } from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutSection } from "@/components/home/about-section";
 import { MarqueeBanner } from "@/components/home/marquee-banner";
@@ -21,6 +25,21 @@ import { FaqAttestationsPartners } from "@/components/home/faq-attestations-part
 import { GalleryAndNewsSection } from "@/components/home/gallery-news-section";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata({
+    locale,
+    path: "",
+    absoluteTitle: true,
+    badge: locale === "en" ? "BENIN • WAEMU • GLOBAL" : "BÉNIN • UEMOA • INTERNATIONAL",
+    imageUrl: "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg",
+  });
+}
 
 export default async function HomePage({
   params,
@@ -223,6 +242,16 @@ export default async function HomePage({
           coverUrl: post.coverUrl,
           publishedAt: post.publishedAt.toISOString(),
         }))}
+      />
+      <JsonLd
+        data={[
+          ...(buildFaqSchema(faqRows, locale)
+            ? [buildFaqSchema(faqRows, locale)!]
+            : []),
+          ...(buildHowToSchema(stepRows, locale)
+            ? [buildHowToSchema(stepRows, locale)!]
+            : []),
+        ]}
       />
     </>
   );

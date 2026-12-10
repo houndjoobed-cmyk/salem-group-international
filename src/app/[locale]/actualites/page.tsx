@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getPublishedPosts } from "@/lib/data/public";
+import { getPublishedPosts, getSeoSettings } from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbSchema,
+  buildTypedWebPageSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
@@ -16,12 +22,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title:
-      locale === "en"
-        ? "News | SALEM GROUP INTERNATIONAL"
-        : "Actualités | SALEM GROUP INTERNATIONAL",
-  };
+  const isEn = locale === "en";
+  return buildPageMetadata({
+    locale,
+    path: "/actualites",
+    title: isEn
+      ? "News, Field Updates & Engineering Insights"
+      : "Actualités & Suivi des Chantiers BTP",
+    description: isEn
+      ? "Field updates, new slipform equipment acquisitions, contract milestones, and corporate announcements from SALEM GROUP INTERNATIONAL."
+      : "Actualités terrain, déploiement de nos extrudeuses, livraisons d'ouvrages et communiqués de SALEM GROUP INTERNATIONAL.",
+    badge: isEn ? "NEWS" : "ACTUALITÉS",
+    imageUrl: "/images/chantiers/prefabrication-sous-hangar.jpeg",
+  });
 }
 
 export default async function NewsPage({
@@ -34,10 +47,30 @@ export default async function NewsPage({
   const tHome = await getTranslations("home");
   const tNav = await getTranslations("nav");
 
-  const postRows = await getPublishedPosts();
+  const [postRows, seo] = await Promise.all([
+    getPublishedPosts(),
+    getSeoSettings(),
+  ]);
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildTypedWebPageSchema({
+            type: "Blog",
+            name: t("title"),
+            description: t("subtitle"),
+            url: `${baseUrl}/${locale}/actualites`,
+            locale,
+            baseUrl,
+          }),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("news"), path: `/${locale}/actualites` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={t("badge")}
         title={t("title")}

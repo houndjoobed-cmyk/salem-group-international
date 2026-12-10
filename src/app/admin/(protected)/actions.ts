@@ -20,6 +20,7 @@ import {
   projects,
   services,
   siteSettings,
+  seoSettings,
   stats,
   teamMembers,
   testimonials,
@@ -529,5 +530,78 @@ export async function clearAnalyticsAction() {
   await db.delete(pageViews);
   revalidatePath("/admin");
   revalidatePath("/admin/analytics");
+  return { ok: true };
+}
+
+const seoSettingsSchema = z.object({
+  id: z.number().int().positive(),
+  siteUrl: z.string().trim().min(3),
+  defaultTitleFr: z.string().trim().min(5),
+  defaultTitleEn: z.string().trim().min(5),
+  defaultDescriptionFr: z.string().trim().min(10),
+  defaultDescriptionEn: z.string().trim().min(10),
+  keywordsFr: z.string().default(""),
+  keywordsEn: z.string().default(""),
+  ogTaglineFr: z.string().default(""),
+  ogTaglineEn: z.string().default(""),
+  googleVerification: z.string().trim().default(""),
+  bingVerification: z.string().trim().default(""),
+  yandexVerification: z.string().trim().default(""),
+  geoLatitude: z.string().trim().default("6.4186"),
+  geoLongitude: z.string().trim().default("2.3422"),
+  geoRegion: z.string().trim().default("BJ-AQ"),
+  geoPlacename: z.string().trim().default("Abomey-Calavi, Bénin"),
+  serviceAreas: z.array(z.string().trim().min(1)).default([]),
+  aiSummaryFr: z.string().default(""),
+  aiSummaryEn: z.string().default(""),
+  allowAiCrawlers: z.boolean().default(true),
+});
+
+export async function updateSeoSettingsAction(
+  input: z.infer<typeof seoSettingsSchema>
+) {
+  await requireAdminSession();
+  const parsed = seoSettingsSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: "Veuillez vérifier les champs obligatoires (domaine, titres et descriptions).",
+    };
+  }
+
+  const d = parsed.data;
+  const normalizedUrl = (/^https?:\/\//i.test(d.siteUrl)
+    ? d.siteUrl
+    : `https://${d.siteUrl}`
+  ).replace(/\/+$/, "");
+
+  await db
+    .update(seoSettings)
+    .set({
+      siteUrl: normalizedUrl,
+      defaultTitleFr: d.defaultTitleFr,
+      defaultTitleEn: d.defaultTitleEn,
+      defaultDescriptionFr: d.defaultDescriptionFr,
+      defaultDescriptionEn: d.defaultDescriptionEn,
+      keywordsFr: d.keywordsFr,
+      keywordsEn: d.keywordsEn,
+      ogTaglineFr: d.ogTaglineFr,
+      ogTaglineEn: d.ogTaglineEn,
+      googleVerification: d.googleVerification,
+      bingVerification: d.bingVerification,
+      yandexVerification: d.yandexVerification,
+      geoLatitude: d.geoLatitude,
+      geoLongitude: d.geoLongitude,
+      geoRegion: d.geoRegion,
+      geoPlacename: d.geoPlacename,
+      serviceAreas: d.serviceAreas,
+      aiSummaryFr: d.aiSummaryFr,
+      aiSummaryEn: d.aiSummaryEn,
+      allowAiCrawlers: d.allowAiCrawlers,
+      updatedAt: new Date(),
+    })
+    .where(eq(seoSettings.id, d.id));
+
+  revalidateAll();
   return { ok: true };
 }

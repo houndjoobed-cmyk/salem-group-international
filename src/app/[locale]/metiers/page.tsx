@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getPageSectionsMap, getPublishedServices } from "@/lib/data/public";
+import {
+  getPageSectionsMap,
+  getPublishedServices,
+  getSeoSettings,
+} from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbSchema,
+  buildTypedWebPageSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowUpRight, CheckCircle2, Zap } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
@@ -16,12 +26,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title:
-      locale === "en"
-        ? "Services & Concrete Works | SALEM GROUP INTERNATIONAL"
-        : "Nos Métiers & Services | SALEM GROUP INTERNATIONAL",
-  };
+  const isEn = locale === "en";
+  return buildPageMetadata({
+    locale,
+    path: "/metiers",
+    title: isEn
+      ? "Services, Roads & Slipform Concrete Extrusion"
+      : "Nos Métiers — Voirie, Assainissement & Extrusion Béton",
+    description: isEn
+      ? "Urban roads and paving, stormwater drainage collectors, precast concrete units, and continuous slipform concrete extrusion across Benin, WAEMU, and international tenders."
+      : "Voirie et pavage, assainissement pluvial, préfabrication béton industrielle et extrusion continue de bordures et caniveaux au Bénin, en zone UEMOA et à l'international.",
+    badge: isEn ? "OUR SERVICES" : "NOS MÉTIERS",
+    imageUrl: "/images/chantiers/pose-bordures-voirie-01.jpeg",
+  });
 }
 
 export default async function ServicesPage({
@@ -33,10 +50,12 @@ export default async function ServicesPage({
   const t = await getTranslations("servicesPage");
   const tNav = await getTranslations("nav");
 
-  const [servicesList, sectionsMap] = await Promise.all([
+  const [servicesList, sectionsMap, seo] = await Promise.all([
     getPublishedServices(),
     getPageSectionsMap(),
+    getSeoSettings(),
   ]);
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   const extrusionBanner = sectionsMap.extrusion_banner;
   const extrusionData = (extrusionBanner?.data ?? {}) as {
@@ -50,6 +69,22 @@ export default async function ServicesPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildTypedWebPageSchema({
+            type: "CollectionPage",
+            name: t("title"),
+            description: t("subtitle"),
+            url: `${baseUrl}/${locale}/metiers`,
+            locale,
+            baseUrl,
+          }),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("services"), path: `/${locale}/metiers` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={t("badge")}
         title={t("title")}

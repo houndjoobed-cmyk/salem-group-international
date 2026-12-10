@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "next-themes";
-import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Administration | SALEM GROUP INTERNATIONAL",
-  robots: { index: false, follow: false },
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default function AdminRootLayout({
@@ -12,10 +19,5 @@ export default function AdminRootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-      {children}
-      <Toaster richColors position="top-right" />
-    </ThemeProvider>
-  );
+  return children;
 }

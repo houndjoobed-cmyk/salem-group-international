@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getPublishedServices, getServiceBySlug } from "@/lib/data/public";
+import {
+  getPublishedServices,
+  getSeoSettings,
+  getServiceBySlug,
+} from "@/lib/data/public";
 import { localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbSchema,
+  buildServiceSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -17,10 +27,14 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return { title: "Service | SGI" };
-  return {
-    title: `${localized(service, "title", locale)} | SALEM GROUP INTERNATIONAL`,
+  return buildPageMetadata({
+    locale,
+    path: `/metiers/${slug}`,
+    title: localized(service, "title", locale),
     description: localized(service, "excerpt", locale),
-  };
+    badge: localized(service, "category", locale),
+    imageUrl: service.imageUrl || "/images/chantiers/caniveau-coule-en-place-01.jpeg",
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -29,12 +43,14 @@ export default async function ServiceDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const [service, allServices] = await Promise.all([
+  const [service, allServices, seo] = await Promise.all([
     getServiceBySlug(slug),
     getPublishedServices(),
+    getSeoSettings(),
   ]);
 
   if (!service) notFound();
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   const t = await getTranslations("servicesPage");
   const tNav = await getTranslations("nav");
@@ -45,6 +61,16 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildServiceSchema(baseUrl, service, locale, seo),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("services"), path: `/${locale}/metiers` },
+            { name: title, path: `/${locale}/metiers/${slug}` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={localized(service, "category", locale)}
         title={title}

@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getProjectBySlug } from "@/lib/data/public";
+import { getProjectBySlug, getSeoSettings } from "@/lib/data/public";
 import { formatFcfa, localized } from "@/lib/i18n-helpers";
+import { buildPageMetadata, getCanonicalBaseUrl } from "@/lib/seo/metadata";
+import {
+  buildBreadcrumbSchema,
+  buildProjectSchema,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -17,9 +23,16 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Projet | SGI" };
-  return {
-    title: `${localized(project, "title", locale)} | SALEM GROUP INTERNATIONAL`,
-  };
+  return buildPageMetadata({
+    locale,
+    path: `/references/${slug}`,
+    title: localized(project, "title", locale),
+    description: localized(project, "description", locale),
+    badge: project.client,
+    subtitle: `${project.period} • ${project.location}`,
+    imageUrl:
+      project.coverUrl || "/images/chantiers/equipe-betonnage-voirie-toupie.jpeg",
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -28,8 +41,12 @@ export default async function ProjectDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const [project, seo] = await Promise.all([
+    getProjectBySlug(slug),
+    getSeoSettings(),
+  ]);
   if (!project) notFound();
+  const baseUrl = getCanonicalBaseUrl(seo);
 
   const t = await getTranslations("projectsPage");
   const tNav = await getTranslations("nav");
@@ -39,6 +56,16 @@ export default async function ProjectDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          buildProjectSchema(baseUrl, project, locale),
+          buildBreadcrumbSchema(baseUrl, [
+            { name: tNav("home"), path: `/${locale}` },
+            { name: tNav("projects"), path: `/${locale}/references` },
+            { name: title, path: `/${locale}/references/${slug}` },
+          ]),
+        ]}
+      />
       <PageBanner
         badge={project.client}
         title={title}
